@@ -1,0 +1,29 @@
+correo;nombre;cargo;departamento;area;habilitada;licencia;ultimo_ingreso
+tomas.ibanez@prueba-colegio.test;Tomás Ibáñez;Coordinador de Tecnología;Tecnología;tecnologia;1;A3 personal;2026-12-10
+teresa.ortiz@prueba-colegio.test;Teresa Ortiz;Seguridad de la información;Tecnología;tecnologia;1;A3 personal;2026-12-12
+rosa.villamil@prueba-colegio.test;Rosa Villamil;Vicerrectora;Rectoría;rectoria;1;A3 personal;2026-12-10
+carolina.mejia@prueba-colegio.test;Carolina Mejía;Líder de Compras;Compras;compras;1;A3 personal;2026-12-11
+camilo.restrepo@prueba-colegio.test;Camilo Restrepo;Analista de Compras;Compras;compras;1;A3 personal;2026-12-13
+daniela.rueda@prueba-colegio.test;Daniela Rueda;Líder de Comunicaciones;Comunicaciones;comunicaciones;1;A3 personal;2026-12-13
+diego.salas@prueba-colegio.test;Diego Salas;Diseñador de Comunicaciones;Comunicaciones;comunicaciones;1;A3 personal;2026-12-13
+diana.paredes@prueba-colegio.test;Diana Paredes;Community manager;Comunicaciones;comunicaciones;1;A3 personal;2026-12-11
+mariana.lopez@prueba-colegio.test;Mariana López;Líder de Matrícula;Matrícula;matricula;1;A3 personal;2026-12-10
+martin.quintero@prueba-colegio.test;Martín Quintero;Auxiliar de Matrícula;Matrícula;matricula;1;A3 personal;2026-12-10
+lucia.herrera@prueba-colegio.test;Lucía Herrera;Contadora;Contabilidad;contabilidad;1;A3 personal;2026-12-10
+luis.cardenas@prueba-colegio.test;Luis Cárdenas;Auxiliar contable;Contabilidad;contabilidad;1;A3 personal;2026-12-12
+lina.vargas@prueba-colegio.test;Lina Vargas;Analista de cartera;Contabilidad;contabilidad;1;A3 personal;2026-12-10
+pablo.nunez@prueba-colegio.test;Pablo Núñez;Docente de Primaria;Académico;academico;1;A3 personal;2026-12-13
+elena.robledal@prueba-colegio.test;Elena Robledal;Docente de Matemáticas;Académico;academico;1;A3 personal;2026-12-10
+hugo.marfrio@prueba-colegio.test;Hugo Marfrío;Docente de Lenguaje;Académico;academico;1;A3 personal;2026-12-13
+ines.altamar@prueba-colegio.test;Inés Altamar;Docente de Ciencias;Académico;academico;1;A3 personal;2026-12-12
+julian.penaclara@prueba-colegio.test;Julián Peñaclara;Docente de Inglés;Académico;academico;1;A3 personal;2026-12-11
+karen.riosol@prueba-colegio.test;Karen Riosol;Docente de Sociales;Académico;academico;1;A3 personal;2026-12-13
+leonardo.sierrazul@prueba-colegio.test;Leonardo Sierrazul;Docente de Artes;Académico;academico;1;A3 personal;2026-12-12
+marta.hojaseca@prueba-colegio.test;Marta Hojaseca;Docente de Educación física;Académico;academico;1;A3 personal;2026-12-12
+nestor.lagoazul@prueba-colegio.test;Néstor Lagoazul;Docente de Música;Académico;academico;1;A3 personal;2026-12-12
+olga.trigoverde@prueba-colegio.test;Olga Trigoverde;Docente de Matemáticas;Académico;academico;1;A3 personal;2026-12-13
+raul.nubeclara@prueba-colegio.test;Raúl Nubeclara;Docente de Lenguaje;Académico;academico;1;A3 personal;2026-12-10
+silvia.arenafina@prueba-colegio.test;Silvia Arenafina;Docente de Ciencias;Académico;academico;1;A3 personal;2026-12-12
+ulises.campoflor@prueba-colegio.test;Ulises Campoflor;Docente de Inglés;Académico;academico;1;A3 personal;2026-12-10
+ximena.lunaverde@prueba-colegio.test;Ximena Lunaverde;Docente de Sociales;Académico;academico;0;sin licencia;2026-06-30
+yolanda.vientoalto@prueba-colegio.test;Yolanda Vientoalto;Docente de Artes;Académico;academico;0;sin licencia;2026-06-30

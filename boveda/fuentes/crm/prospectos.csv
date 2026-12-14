@@ -1,0 +1,37 @@
+id;familia;acudiente;correo;telefono;aspirante;grado_interes;anio_ingreso;etapa;origen;fecha_creacion;responsable
+PR-0001;Riosol Cieloabierto;Alejandro Riosol;prospecto001@ejemplo.com;310 000 0001;Tomás Riosol;08;2027;visita hecha;referido;2026-10-18;mariana.lopez@prueba-colegio.test
+PR-0002;Altamar Altamar;Sandra Altamar;prospecto002@ejemplo.com;310 000 0002;Gabriela Altamar;09;2027;visita agendada;página web;2026-12-08;mariana.lopez@prueba-colegio.test
+PR-0003;Vientoalto Solnaciente;Fernando Vientoalto;prospecto003@ejemplo.com;310 000 0003;Santiago Vientoalto;02;2027;visita agendada;referido;2026-08-18;martin.quintero@prueba-colegio.test
+PR-0004;Robledal Robledal;Marcela Robledal;prospecto004@ejemplo.com;310 000 0004;Celeste Robledal;TR;2027;visita agendada;referido;2026-11-02;mariana.lopez@prueba-colegio.test
+PR-0005;Nubeclara Lunaverde;Jorge Nubeclara;prospecto005@ejemplo.com;310 000 0005;Emilio Nubeclara;08;2027;matriculado;redes sociales;2026-10-01;martin.quintero@prueba-colegio.test
+PR-0006;Hojaseca Hojaseca;Adriana Hojaseca;prospecto006@ejemplo.com;310 000 0006;Sara Hojaseca;01;2028;admitido;página web;2026-09-22;martin.quintero@prueba-colegio.test
+PR-0007;Piedraluna Marfrío;Ricardo Piedraluna;prospecto007@ejemplo.com;310 000 0007;Nicolás Piedraluna;TR;2027;visita agendada;página web;2026-09-01;mariana.lopez@prueba-colegio.test
+PR-0008;Campoflor Campoflor;Patricia Campoflor;prospecto008@ejemplo.com;310 000 0008;Renata Campoflor;JA;2027;en evaluación;feria;2026-12-01;mariana.lopez@prueba-colegio.test
+PR-0009;Bosquerojo Lagoazul;Carlos Bosquerojo;prospecto009@ejemplo.com;310 000 0009;Matías Bosquerojo;06;2027;contactado;redes sociales;2026-11-14;mariana.lopez@prueba-colegio.test
+PR-0010;Sierrazul Sierrazul;Mónica Sierrazul;prospecto010@ejemplo.com;310 000 0010;Mariana Sierrazul;11;2027;visita hecha;referido;2026-11-16;mariana.lopez@prueba-colegio.test
+PR-0011;Cieloabierto Riosol;Eduardo Cieloabierto;prospecto011@ejemplo.com;310 000 0011;Felipe Cieloabierto;03;2027;matriculado;redes sociales;2026-09-28;martin.quintero@prueba-colegio.test
+PR-0012;Arenafina Arenafina;Liliana Arenafina;prospecto012@ejemplo.com;310 000 0012;Violeta Arenafina;09;2027;en evaluación;redes sociales;2026-10-20;martin.quintero@prueba-colegio.test
+PR-0013;Solnaciente Vientoalto;Rodrigo Solnaciente;prospecto013@ejemplo.com;310 000 0013;Samuel Solnaciente;JA;2027;visita hecha;página web;2026-12-03;martin.quintero@prueba-colegio.test
+PR-0014;Valdeniebla Valdeniebla;Claudia Valdeniebla;prospecto014@ejemplo.com;310 000 0014;Luciana Valdeniebla;09;2028;visita agendada;página web;2026-07-07;martin.quintero@prueba-colegio.test
+PR-0015;Lunaverde Nubeclara;Hernán Lunaverde;prospecto015@ejemplo.com;310 000 0015;Simón Lunaverde;01;2027;nuevo;referido;2026-11-21;martin.quintero@prueba-colegio.test
+PR-0016;Peñaclara Peñaclara;Natalia Peñaclara;prospecto016@ejemplo.com;310 000 0016;Emilia Peñaclara;02;2028;admitido;redes sociales;2026-06-16;martin.quintero@prueba-colegio.test
+PR-0017;Marfrío Piedraluna;Óscar Marfrío;prospecto017@ejemplo.com;310 000 0017;Lorenzo Marfrío;02;2027;descartado;referido;2026-06-26;mariana.lopez@prueba-colegio.test
+PR-0018;Trigoverde Trigoverde;Paula Trigoverde;prospecto018@ejemplo.com;310 000 0018;Antonia Trigoverde;06;2027;admitido;redes sociales;2026-09-20;mariana.lopez@prueba-colegio.test
+PR-0019;Lagoazul Bosquerojo;Germán Lagoazul;prospecto019@ejemplo.com;310 000 0019;Joaquín Lagoazul;09;2028;admitido;feria;2026-11-03;martin.quintero@prueba-colegio.test
+PR-0020;Montenube Montenube;Andrea Montenube;prospecto020@ejemplo.com;310 000 0020;Abril Montenube;05;2027;contactado;feria;2026-08-02;mariana.lopez@prueba-colegio.test
+PR-0021;Riosol Cieloabierto;Alejandro Riosol;prospecto021@ejemplo.com;310 000 0021;Benjamín Riosol;07;2027;contactado;redes sociales;2026-10-04;martin.quintero@prueba-colegio.test
+PR-0022;Altamar Altamar;Sandra Altamar;prospecto022@ejemplo.com;310 000 0022;Salomé Altamar;10;2028;descartado;redes sociales;2026-10-01;mariana.lopez@prueba-colegio.test
+PR-0023;Vientoalto Solnaciente;Fernando Vientoalto;prospecto023@ejemplo.com;310 000 0023;Martín Vientoalto;03;2027;nuevo;página web;2026-09-03;mariana.lopez@prueba-colegio.test
+PR-0024;Robledal Robledal;Marcela Robledal;prospecto024@ejemplo.com;310 000 0024;Juliana Robledal;06;2027;nuevo;página web;2026-11-03;mariana.lopez@prueba-colegio.test
+PR-0025;Nubeclara Lunaverde;Jorge Nubeclara;prospecto025@ejemplo.com;310 000 0025;Maximiliano Nubeclara;09;2027;visita agendada;feria;2026-09-08;martin.quintero@prueba-colegio.test
+PR-0026;Hojaseca Hojaseca;Adriana Hojaseca;prospecto026@ejemplo.com;310 000 0026;Isabella Hojaseca;09;2027;visita hecha;redes sociales;2026-07-17;martin.quintero@prueba-colegio.test
+PR-0027;Piedraluna Marfrío;Ricardo Piedraluna;prospecto027@ejemplo.com;310 000 0027;Jerónimo Piedraluna;04;2027;descartado;referido;2026-10-06;martin.quintero@prueba-colegio.test
+PR-0028;Campoflor Campoflor;Patricia Campoflor;prospecto028@ejemplo.com;310 000 0028;Victoria Campoflor;01;2027;descartado;redes sociales;2026-09-17;mariana.lopez@prueba-colegio.test
+PR-0029;Bosquerojo Lagoazul;Carlos Bosquerojo;prospecto029@ejemplo.com;310 000 0029;Agustín Bosquerojo;05;2027;matriculado;página web;2026-10-15;mariana.lopez@prueba-colegio.test
+PR-0030;Sierrazul Sierrazul;Mónica Sierrazul;prospecto030@ejemplo.com;310 000 0030;Valentina Sierrazul;02;2027;admitido;feria;2026-12-14;mariana.lopez@prueba-colegio.test
+PR-0031;Cieloabierto Riosol;Eduardo Cieloabierto;prospecto031@ejemplo.com;310 000 0031;Tomás Cieloabierto;03;2028;visita agendada;página web;2026-10-12;mariana.lopez@prueba-colegio.test
+PR-0032;Arenafina Arenafina;Liliana Arenafina;prospecto032@ejemplo.com;310 000 0032;Gabriela Arenafina;07;2027;visita agendada;redes sociales;2026-09-26;mariana.lopez@prueba-colegio.test
+PR-0033;Solnaciente Vientoalto;Rodrigo Solnaciente;prospecto033@ejemplo.com;310 000 0033;Santiago Solnaciente;10;2027;matriculado;redes sociales;2026-06-08;mariana.lopez@prueba-colegio.test
+PR-0034;Valdeniebla Valdeniebla;Claudia Valdeniebla;prospecto034@ejemplo.com;310 000 0034;Celeste Valdeniebla;PJ;2027;visita agendada;feria;2026-08-03;martin.quintero@prueba-colegio.test
+PR-0035;Lunaverde Nubeclara;Hernán Lunaverde;prospecto035@ejemplo.com;310 000 0035;Emilio Lunaverde;TR;2027;visita hecha;página web;2026-09-18;mariana.lopez@prueba-colegio.test
+PR-0036;Peñaclara Peñaclara;Natalia Peñaclara;prospecto036@ejemplo.com;310 000 0036;Sara Peñaclara;03;2028;descartado;página web;2026-12-07;martin.quintero@prueba-colegio.test

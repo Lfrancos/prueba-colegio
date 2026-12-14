@@ -1,0 +1,13 @@
+ruta;nombre;conductor;placa;capacidad;monitor;jornada
+R01;Ruta 1 - Sector Oriente;Ricardo Lunaverde;PRB101;30;Fernando Marfrío;completa
+R02;Ruta 2 - Sector Centro;Claudia Sierrazul;PRB102;30;Adriana Valdeniebla;completa
+R03;Ruta 3 - Sector Sur;Alejandro Nubeclara;PRB103;20;Carlos Cieloabierto;completa
+R04;Ruta 4 - Sector Occidente;Patricia Montenube;PRB104;40;Liliana Campoflor;completa
+R05;Ruta 5 - Sector Centro;Hernán Lunaverde;PRB105;40;Hernán Nubeclara;completa
+R06;Ruta 6 - Sector Sur;Sandra Sierrazul;PRB106;30;Paula Altamar;completa
+R07;Ruta 7 - Sector Oriente;Carlos Nubeclara;PRB107;30;Alejandro Lagoazul;completa
+R08;Ruta 8 - Sector Norte;Natalia Montenube;PRB108;30;Marcela Peñaclara;completa
+R09;Ruta 9 - Sector Oriente;Fernando Lunaverde;PRB109;30;Ricardo Solnaciente;completa
+R10;Ruta 10 - Sector Oriente;Mónica Sierrazul;PRB110;20;Mónica Sierrazul;completa
+R11;Ruta 11 - Sector Centro;Óscar Nubeclara;PRB111;40;Rodrigo Piedraluna;media
+R12;Ruta 12 - Sector Oriente;Marcela Montenube;PRB112;20;Natalia Robledal;media

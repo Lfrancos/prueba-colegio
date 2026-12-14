@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block titulo %}Bóveda · {{ resumen.nombre }}{% endblock %}
+{% block contenido %}
+<p><a href="{{ url_for('boveda.inicio') }}">← Bóveda</a></p>
+<div class="encabezado">
+  <div>
+    <h1>{{ resumen.nombre }}</h1>
+    <p class="nota">{{ resumen.descripcion }} Datos al {{ resumen.ultima or '—' }}.</p>
+  </div>
+  <form method="post" action="{{ url_for('boveda.cargar') }}">
+    <input type="hidden" name="fuente" value="{{ resumen.clave }}">
+    <button class="boton">Cargar ahora</button>
+  </form>
+</div>
+
+<div class="cifras">
+  <div class="cifra"><span class="valor">{{ resumen.filas }}</span><span class="rotulo">filas copiadas</span></div>
+  <div class="cifra"><span class="valor">{{ resumen.tablas }}</span><span class="rotulo">tablas</span></div>
+  <div class="cifra">
+    <span class="valor">
+      {% if resumen.estado == 'ok' %}<span class="etiqueta verde">Al día</span>
+      {% elif resumen.estado == 'error' %}<span class="etiqueta rojo">Con error</span>
+      {% else %}<span class="etiqueta gris">Sin carga</span>{% endif %}
+    </span>
+    <span class="rotulo">estado</span>
+  </div>
+</div>
+
+<h2>Últimas cargas</h2>
+<table class="tabla">
+  <thead><tr><th>Inicio</th><th>Fin</th><th>Archivo</th><th>Filas</th><th>Estado</th><th>Mensaje</th></tr></thead>
+  <tbody>
+  {% for c in cargas %}
+    <tr>
+      <td>{{ c.inicio }}</td><td>{{ c.fin or '' }}</td><td>{{ c.archivo }}</td><td>{{ c.filas }}</td>
+      <td><span class="etiqueta {{ 'verde' if c.estado == 'ok' else 'rojo' }}">{{ c.estado }}</span></td>
+      <td>{{ c.mensaje or '' }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">Todavía no hay cargas de esta fuente.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% for t in tablas %}
+  <h2>{{ t.tabla }} <span class="etiqueta gris">{{ t.nombre }}</span></h2>
+  <p class="nota">{{ t.total }} filas; se muestran hasta {{ muestra }}.</p>
+  <table class="tabla">
+    <thead><tr>{% for c in t.columnas %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for fila in t.filas %}
+      <tr>{% for c in t.columnas %}<td>{{ fila[c] if fila[c] is not none else '' }}</td>{% endfor %}</tr>
+    {% else %}
+      <tr><td colspan="{{ t.columnas|length }}">Sin datos.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endfor %}
+{% endblock %}

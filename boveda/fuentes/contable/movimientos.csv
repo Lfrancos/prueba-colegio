@@ -1,0 +1,61 @@
+comprobante;fecha;cuenta;nombre_cuenta;nit_tercero;descripcion;debito;credito;centro_costo
+CE-00001;2026-12-09;513595;Internet;900000007;Internet - Uniformes Imaginarios Ltda;2000000;0;ACA
+CE-00001;2026-12-09;111005;Bancos;900000007;Pago Uniformes Imaginarios Ltda;0;2000000;ACA
+CE-00002;2026-11-06;519530;Útiles y papelería;900000004;Útiles y papelería - Cafetería Inventada SAS;750000;0;ADM
+CE-00002;2026-11-06;111005;Bancos;900000004;Pago Cafetería Inventada SAS;0;750000;ADM
+CE-00003;2026-12-21;519530;Útiles y papelería;900000002;Útiles y papelería - Aseo Integral de Prueba Ltda;1300000;0;ADM
+CE-00003;2026-12-21;111005;Bancos;900000002;Pago Aseo Integral de Prueba Ltda;0;1300000;ADM
+CE-00004;2026-12-27;519530;Útiles y papelería;900000017;Útiles y papelería - Jardinería Ejemplo SAS;1900000;0;ADM
+CE-00004;2026-12-27;111005;Bancos;900000017;Pago Jardinería Ejemplo SAS;0;1900000;ADM
+CE-00005;2026-11-09;519530;Útiles y papelería;900000010;Útiles y papelería - Energía de Prueba ESP;1150000;0;ADM
+CE-00005;2026-11-09;111005;Bancos;900000010;Pago Energía de Prueba ESP;0;1150000;ADM
+CE-00006;2026-11-01;514510;Mantenimiento;900000001;Mantenimiento - Papelería El Ejemplo SAS;1750000;0;ADM
+CE-00006;2026-11-01;111005;Bancos;900000001;Pago Papelería El Ejemplo SAS;0;1750000;ADM
+CE-00007;2026-11-04;513525;Acueducto;900000004;Acueducto - Cafetería Inventada SAS;250000;0;ADM
+CE-00007;2026-11-04;111005;Bancos;900000004;Pago Cafetería Inventada SAS;0;250000;ADM
+CE-00008;2026-11-25;513595;Internet;900000018;Internet - Software Educativo Demo SAS;2350000;0;COM
+CE-00008;2026-11-25;111005;Bancos;900000018;Pago Software Educativo Demo SAS;0;2350000;COM
+CE-00009;2026-12-07;514510;Mantenimiento;900000002;Mantenimiento - Aseo Integral de Prueba Ltda;2150000;0;COM
+CE-00009;2026-12-07;111005;Bancos;900000002;Pago Aseo Integral de Prueba Ltda;0;2150000;COM
+CE-00010;2026-12-12;519560;Aseo y cafetería;900000014;Aseo y cafetería - Muebles Escolares de Muestra;900000;0;TEC
+CE-00010;2026-12-12;111005;Bancos;900000014;Pago Muebles Escolares de Muestra;0;900000;TEC
+CE-00011;2026-10-24;519530;Útiles y papelería;900000013;Útiles y papelería - Laboratorios Didácticos Demo;2400000;0;COM
+CE-00011;2026-10-24;111005;Bancos;900000013;Pago Laboratorios Didácticos Demo;0;2400000;COM
+CE-00012;2026-11-24;519530;Útiles y papelería;900000001;Útiles y papelería - Papelería El Ejemplo SAS;2250000;0;ADM
+CE-00012;2026-11-24;111005;Bancos;900000001;Pago Papelería El Ejemplo SAS;0;2250000;ADM
+CE-00013;2026-12-01;514510;Mantenimiento;900000010;Mantenimiento - Energía de Prueba ESP;2150000;0;TEC
+CE-00013;2026-12-01;111005;Bancos;900000010;Pago Energía de Prueba ESP;0;2150000;TEC
+CE-00014;2026-12-04;513595;Internet;900000007;Internet - Uniformes Imaginarios Ltda;500000;0;ACA
+CE-00014;2026-12-04;111005;Bancos;900000007;Pago Uniformes Imaginarios Ltda;0;500000;ACA
+CE-00015;2026-10-17;513530;Energía;900000004;Energía - Cafetería Inventada SAS;350000;0;TEC
+CE-00015;2026-10-17;111005;Bancos;900000004;Pago Cafetería Inventada SAS;0;350000;TEC
+CE-00016;2026-12-05;513530;Energía;900000010;Energía - Energía de Prueba ESP;2850000;0;TEC
+CE-00016;2026-12-05;111005;Bancos;900000010;Pago Energía de Prueba ESP;0;2850000;TEC
+CE-00017;2026-10-25;514510;Mantenimiento;900000014;Mantenimiento - Muebles Escolares de Muestra;2550000;0;COM
+CE-00017;2026-10-25;111005;Bancos;900000014;Pago Muebles Escolares de Muestra;0;2550000;COM
+CE-00018;2026-12-01;513525;Acueducto;900000008;Acueducto - Seguridad Ficticia SAS;1300000;0;COM
+CE-00018;2026-12-01;111005;Bancos;900000008;Pago Seguridad Ficticia SAS;0;1300000;COM
+CE-00019;2026-10-01;513525;Acueducto;900000009;Acueducto - Mantenimiento Ejemplar SAS;1600000;0;TEC
+CE-00019;2026-10-01;111005;Bancos;900000009;Pago Mantenimiento Ejemplar SAS;0;1600000;TEC
+CE-00020;2026-11-11;514510;Mantenimiento;900000018;Mantenimiento - Software Educativo Demo SAS;2800000;0;ACA
+CE-00020;2026-11-11;111005;Bancos;900000018;Pago Software Educativo Demo SAS;0;2800000;ACA
+CE-00021;2026-10-21;513525;Acueducto;900000003;Acueducto - Transportes Ficticios SAS;3650000;0;TEC
+CE-00021;2026-10-21;111005;Bancos;900000003;Pago Transportes Ficticios SAS;0;3650000;TEC
+CE-00022;2026-12-11;519560;Aseo y cafetería;900000011;Aseo y cafetería - Acueducto Ficticio ESP;3450000;0;ADM
+CE-00022;2026-12-11;111005;Bancos;900000011;Pago Acueducto Ficticio ESP;0;3450000;ADM
+CE-00023;2026-11-02;519560;Aseo y cafetería;900000001;Aseo y cafetería - Papelería El Ejemplo SAS;1700000;0;ACA
+CE-00023;2026-11-02;111005;Bancos;900000001;Pago Papelería El Ejemplo SAS;0;1700000;ACA
+CE-00024;2026-12-12;513525;Acueducto;900000017;Acueducto - Jardinería Ejemplo SAS;2700000;0;ACA
+CE-00024;2026-12-12;111005;Bancos;900000017;Pago Jardinería Ejemplo SAS;0;2700000;ACA
+CE-00025;2026-10-12;519530;Útiles y papelería;900000018;Útiles y papelería - Software Educativo Demo SAS;2300000;0;TEC
+CE-00025;2026-10-12;111005;Bancos;900000018;Pago Software Educativo Demo SAS;0;2300000;TEC
+CE-00026;2026-12-26;519560;Aseo y cafetería;900000015;Aseo y cafetería - Eventos Inventados SAS;3050000;0;COM
+CE-00026;2026-12-26;111005;Bancos;900000015;Pago Eventos Inventados SAS;0;3050000;COM
+CE-00027;2026-12-14;513525;Acueducto;900000010;Acueducto - Energía de Prueba ESP;1150000;0;ACA
+CE-00027;2026-12-14;111005;Bancos;900000010;Pago Energía de Prueba ESP;0;1150000;ACA
+CE-00028;2026-12-23;513530;Energía;900000016;Energía - Fotocopias La Prueba;2400000;0;COM
+CE-00028;2026-12-23;111005;Bancos;900000016;Pago Fotocopias La Prueba;0;2400000;COM
+CE-00029;2026-10-10;519560;Aseo y cafetería;900000002;Aseo y cafetería - Aseo Integral de Prueba Ltda;1250000;0;TEC
+CE-00029;2026-10-10;111005;Bancos;900000002;Pago Aseo Integral de Prueba Ltda;0;1250000;TEC
+CE-00030;2026-10-23;519560;Aseo y cafetería;900000018;Aseo y cafetería - Software Educativo Demo SAS;1800000;0;ADM
+CE-00030;2026-10-23;111005;Bancos;900000018;Pago Software Educativo Demo SAS;0;1800000;ADM

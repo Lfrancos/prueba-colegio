@@ -1,0 +1,33 @@
+nit;digito_verificacion;razon_social;tipo;correo;ciudad;regimen;activo
+900000001;1;Papelería El Ejemplo SAS;proveedor;facturacion01@ejemplo.com;Ciudad de Prueba;común;1
+900000002;2;Aseo Integral de Prueba Ltda;proveedor;facturacion02@ejemplo.com;Ciudad de Prueba;común;1
+900000003;3;Transportes Ficticios SAS;proveedor;facturacion03@ejemplo.com;Ciudad de Prueba;común;1
+900000004;4;Cafetería Inventada SAS;proveedor;facturacion04@ejemplo.com;Ciudad de Prueba;común;1
+900000005;5;Libros y Textos de Muestra SAS;proveedor;facturacion05@ejemplo.com;Ciudad de Prueba;común;1
+900000006;6;Tecnología Demo SAS;proveedor;facturacion06@ejemplo.com;Ciudad de Prueba;común;1
+900000007;7;Uniformes Imaginarios Ltda;proveedor;facturacion07@ejemplo.com;Ciudad de Prueba;común;1
+900000008;8;Seguridad Ficticia SAS;proveedor;facturacion08@ejemplo.com;Ciudad de Prueba;común;1
+900000009;9;Mantenimiento Ejemplar SAS;proveedor;facturacion09@ejemplo.com;Ciudad de Prueba;común;1
+900000010;0;Energía de Prueba ESP;proveedor;facturacion10@ejemplo.com;Ciudad de Prueba;común;1
+900000011;1;Acueducto Ficticio ESP;proveedor;facturacion11@ejemplo.com;Ciudad de Prueba;común;1
+900000012;2;Internet Simulado SAS;proveedor;facturacion12@ejemplo.com;Ciudad de Prueba;común;1
+900000013;3;Laboratorios Didácticos Demo;proveedor;facturacion13@ejemplo.com;Ciudad de Prueba;común;1
+900000014;4;Muebles Escolares de Muestra;proveedor;facturacion14@ejemplo.com;Ciudad de Prueba;común;1
+900000015;5;Eventos Inventados SAS;proveedor;facturacion15@ejemplo.com;Ciudad de Prueba;común;1
+900000016;6;Fotocopias La Prueba;proveedor;facturacion16@ejemplo.com;Ciudad de Prueba;común;0
+900000017;7;Jardinería Ejemplo SAS;proveedor;facturacion17@ejemplo.com;Ciudad de Prueba;común;1
+900000018;8;Software Educativo Demo SAS;proveedor;facturacion18@ejemplo.com;Ciudad de Prueba;común;1
+PRUEBA-100001;;Carlos Piedraluna;cliente;familia001@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100002;;Paula Valdeniebla;cliente;familia002@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100003;;Ricardo Riosol;cliente;familia003@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100004;;Natalia Campoflor;cliente;familia004@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100005;;Jorge Lunaverde;cliente;familia005@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100006;;Claudia Altamar;cliente;familia006@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100007;;Fernando Bosquerojo;cliente;familia007@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100008;;Liliana Peñaclara;cliente;familia008@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100009;;Alejandro Vientoalto;cliente;familia009@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100010;;Mónica Sierrazul;cliente;familia010@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100011;;Germán Marfrío;cliente;familia011@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100012;;Patricia Robledal;cliente;familia012@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100013;;Óscar Cieloabierto;cliente;familia013@ejemplo.com;Ciudad de Prueba;no responsable;1
+PRUEBA-100014;;Adriana Trigoverde;cliente;familia014@ejemplo.com;Ciudad de Prueba;no responsable;1

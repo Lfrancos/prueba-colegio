@@ -1,1 +1,36 @@
-{% extends "base.html" %}{% block contenido %}<h1>Bóveda</h1>{% endblock %}
+{% extends "base.html" %}
+{% block titulo %}Bóveda{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Bóveda</h1>
+    <p class="nota">Copia nocturna de los sistemas del colegio. Las herramientas leen de aquí, nunca de los sistemas en vivo.</p>
+  </div>
+  <form method="post" action="{{ url_for('boveda.cargar') }}">
+    <button class="boton">Cargar ahora</button>
+  </form>
+</div>
+
+<div class="tarjetas">
+  {% for f in fuentes %}
+  <a class="tarjeta" href="{{ url_for('boveda.fuente', fuente=f.clave) }}">
+    <h2>{{ f.nombre }}</h2>
+    <p class="nota">{{ f.descripcion }}</p>
+    {% if f.estado == 'ok' %}
+      <span class="etiqueta verde">Al día</span>
+    {% elif f.estado == 'error' %}
+      <span class="etiqueta rojo">Con error</span>
+    {% else %}
+      <span class="etiqueta gris">Sin carga</span>
+    {% endif %}
+    <p>
+      <strong>{{ f.filas }}</strong> filas en {{ f.tablas }} tabla{{ 's' if f.tablas != 1 }}<br>
+      <small>Última carga: {{ f.ultima or 'nunca' }}</small>
+    </p>
+    {% for c in f.errores %}
+      <p><small>{{ c.archivo }}: {{ c.mensaje }}</small></p>
+    {% endfor %}
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
