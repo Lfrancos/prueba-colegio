@@ -1,0 +1,16 @@
+{
+  "version": "2026.12.14",
+  "skills": [
+    "align",
+    "build",
+    "drive",
+    "park",
+    "prepare",
+    "resume",
+    "review-loop",
+    "ship",
+    "slice",
+    "verify",
+    "wrap"
+  ]
+}
