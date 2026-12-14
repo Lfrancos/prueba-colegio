@@ -22,11 +22,24 @@ from .permisos import Usuario, cargar_usuario, requiere  # noqa: F401  (las áre
 RUTAS_PUBLICAS = {"salud", "static", "ingreso", "entrar"}
 
 
+def _clave_por_defecto(en_vercel: bool) -> str:
+    """En Vercel hay varias instancias: todas necesitan la misma clave o la sesión se pierde.
+    Para la demo se deriva del proyecto; en el colegio se configura SECRET_KEY de verdad."""
+    if en_vercel:
+        base = os.environ.get("VERCEL_PROJECT_ID") or os.environ.get("VERCEL_GIT_REPO_SLUG") or "demo"
+        return "demo-" + base
+    return secrets.token_urlsafe(32)
+
+
 def create_app(config: dict | None = None) -> Flask:
     app = Flask(__name__)
+    en_vercel = bool(os.environ.get("VERCEL"))
     app.config.update(
-        SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_urlsafe(32),
-        DB_PATH=os.environ.get("DB_PATH", str(db.RAIZ / "instancia" / "colegio.db")),
+        SECRET_KEY=os.environ.get("SECRET_KEY") or _clave_por_defecto(en_vercel),
+        # En Vercel solo se puede escribir en /tmp: la base se crea ahí con los datos inventados
+        # y se reinicia cuando Vercel recicla la instancia. Es una demo, no guarda nada real.
+        DB_PATH=os.environ.get("DB_PATH") or ("/tmp/colegio.db" if en_vercel
+                                               else str(db.RAIZ / "instancia" / "colegio.db")),
         NOMBRE_COLEGIO="Colegio de Prueba",
         VERSION=os.environ.get("APP_VERSION", "desarrollo"),
     )

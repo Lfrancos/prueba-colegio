@@ -37,6 +37,8 @@ Abre http://127.0.0.1:5000 y elige una persona inventada. Cada una ve lo que su 
 
 Para volver a empezar con los datos inventados: `python -m scripts.sembrar`.
 
+**Verlo en un link (Vercel).** Importa el repositorio en Vercel sin cambiar nada. La base se crea en `/tmp` con los datos inventados y vuelve a empezar cuando Vercel recicla la instancia, así que sirve para mostrar, no para guardar.
+
 Pruebas: `python -m pytest`. Revisión de datos y secretos: `python scripts/revisar_repo.py`.
 
 
