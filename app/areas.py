@@ -12,7 +12,7 @@ import importlib
 from dataclasses import dataclass
 from typing import Any, Callable
 
-from .db import RAIZ
+from .db import RAIZ, area_activa
 
 
 @dataclass
@@ -29,7 +29,7 @@ class Area:
 def cargar_areas() -> list[Area]:
     areas = []
     for carpeta in sorted((RAIZ / "areas").iterdir()):
-        if not (carpeta / "__init__.py").exists():
+        if not (carpeta / "__init__.py").exists() or not area_activa(carpeta.name):
             continue
         modulo = importlib.import_module(f"areas.{carpeta.name}")
         info = modulo.AREA

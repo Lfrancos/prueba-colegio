@@ -60,12 +60,18 @@ def registrar(conn: sqlite3.Connection, area: str, accion: str, detalle: str) ->
     )
 
 
+def area_activa(nombre: str) -> bool:
+    """AREAS_SOLO=compras,matricula carga solo esas áreas (útil para probar una sola)."""
+    solo = os.environ.get("AREAS_SOLO", "").strip()
+    return not solo or nombre in {a.strip() for a in solo.split(",")}
+
+
 def archivos_de_migracion() -> list[Path]:
     """Migraciones del núcleo primero; luego bóveda y áreas, en orden alfabético."""
     rutas = sorted((RAIZ / "app" / "migraciones").glob("*.sql"))
     rutas += sorted((RAIZ / "boveda" / "migraciones").glob("*.sql"))
     for carpeta in sorted((RAIZ / "areas").iterdir()):
-        if carpeta.is_dir():
+        if carpeta.is_dir() and area_activa(carpeta.name):
             rutas += sorted((carpeta / "migraciones").glob("*.sql"))
     return rutas
 
