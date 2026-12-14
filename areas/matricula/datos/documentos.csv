@@ -1,0 +1,26 @@
+codigo;tipo;nombre;clase;bloquea;quien_valida;servicio;orden
+ANT-01;ANT;Contrato de matrícula firmado;imprescindible;1;Matrícula;;1
+ANT-02;ANT;Paz y salvo del año anterior;imprescindible;1;Cartera;;2
+ANT-03;ANT;Actualización de datos de responsables;imprescindible;1;Matrícula;;3
+ANT-04;ANT;Contrato de transporte firmado;imprescindible;1;Transporte;transporte;4
+ANT-05;ANT;Contrato de alimentación firmado;imprescindible;1;Matrícula;alimentacion;5
+ANT-06;ANT;Certificado de afiliación a salud;complementario;0;Matrícula;;6
+ANT-07;ANT;Foto reciente;complementario;0;Matrícula;;7
+NUE-01;NUE;Contrato de matrícula firmado;imprescindible;1;Matrícula;;1
+NUE-02;NUE;Registro civil de nacimiento;imprescindible;1;Matrícula;;2
+NUE-03;NUE;Certificados de estudio del colegio anterior;imprescindible;1;Matrícula;;3
+NUE-04;NUE;Datos de los responsables;imprescindible;1;Matrícula;;4
+NUE-05;NUE;Contrato de transporte firmado;imprescindible;1;Transporte;transporte;5
+NUE-06;NUE;Contrato de alimentación firmado;imprescindible;1;Matrícula;alimentacion;6
+NUE-07;NUE;Paz y salvo del colegio anterior;complementario;0;Matrícula;;7
+NUE-08;NUE;Certificado de afiliación a salud;complementario;0;Matrícula;;8
+NUE-09;NUE;Carné de vacunas;complementario;0;Matrícula;;9
+NUE-10;NUE;Foto reciente;complementario;0;Matrícula;;10
+REI-01;REI;Contrato de matrícula firmado;imprescindible;1;Matrícula;;1
+REI-02;REI;Paz y salvo de la última matrícula;imprescindible;1;Cartera;;2
+REI-03;REI;Certificados de estudio del tiempo fuera del colegio;imprescindible;1;Matrícula;;3
+REI-04;REI;Actualización de datos de responsables;imprescindible;1;Matrícula;;4
+REI-05;REI;Contrato de transporte firmado;imprescindible;1;Transporte;transporte;5
+REI-06;REI;Contrato de alimentación firmado;imprescindible;1;Matrícula;alimentacion;6
+REI-07;REI;Certificado de afiliación a salud;complementario;0;Matrícula;;7
+REI-08;REI;Foto reciente;complementario;0;Matrícula;;8

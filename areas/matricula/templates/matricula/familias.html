@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Qué le falta a cada familia · Matrícula{% endblock %}
+{% block contenido %}
+<p><a href="{{ url_for('matricula.tablero') }}">← Volver al tablero</a></p>
+<div class="encabezado">
+  <div>
+    <h1>Qué le falta a cada familia</h1>
+    <p class="nota">Documentos que la familia todavía debe enviar o volver a enviar. Lo que ya enviaron y está por revisar no aparece en el recordatorio.</p>
+  </div>
+</div>
+
+<div class="cifras">
+  <div class="cifra"><span class="valor">{{ familias|length }}</span><span class="rotulo">Familias con pendientes</span></div>
+  <div class="cifra"><span class="valor">{{ familias|selectattr('imprescindibles')|list|length }}</span><span class="rotulo">Con algún imprescindible pendiente</span></div>
+  <div class="cifra"><span class="valor">{{ sin_pendientes }}</span><span class="rotulo">Familias sin pendientes (de {{ total_familias }})</span></div>
+</div>
+
+<div class="filtros">
+  <a class="etiqueta {{ 'gris' if solo_imprescindibles }}" href="{{ url_for('matricula.familias') }}">Todos los pendientes</a>
+  <a class="etiqueta {{ 'gris' if not solo_imprescindibles }}" href="{{ url_for('matricula.familias', solo='imprescindibles') }}">Solo lo imprescindible</a>
+</div>
+
+{% for f in familias %}
+<div class="tarjeta" id="{{ f.familia }}">
+  <div class="encabezado">
+    <h2>{{ f.familia }}</h2>
+    <div>
+      {% if f.imprescindibles %}<span class="etiqueta rojo">{{ f.imprescindibles }} imprescindible(s)</span>{% endif %}
+      <span class="etiqueta ambar">{{ f.total }} pendiente(s)</span>
+      {% if f.en_revision %}<span class="etiqueta">{{ f.en_revision }} por revisar</span>{% endif %}
+    </div>
+  </div>
+  <table class="tabla">
+    <thead><tr><th>Estudiante</th><th>Le falta</th></tr></thead>
+    <tbody>
+    {% for e in f.estudiantes %}
+      <tr>
+        <td><a href="{{ url_for('matricula.ficha', codigo=e.codigo) }}">{{ e.nombre }}</a><br><small class="nota">{{ e.grado|matricula_grado }} · {{ tipos.get(e.tipo, e.tipo) }}</small></td>
+        <td>
+          {% for d in e.pendientes %}
+            <span class="etiqueta {{ 'rojo' if d.bloquea else ('ambar' if d.estado == 'rechazado' else 'gris') }}">{{ d.nombre }}{% if d.estado == 'rechazado' %} · rechazado{% endif %}</span>
+          {% endfor %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="formulario">
+    <label for="texto-{{ f.familia }}">Recordatorio listo para copiar</label>
+    <textarea id="texto-{{ f.familia }}" rows="{{ [f.texto.count('\n') + 2, 24]|min }}" readonly>{{ f.texto }}</textarea>
+  </div>
+</div>
+<p></p>
+{% else %}
+<div class="tarjeta vacio">Ninguna familia tiene documentos pendientes.</div>
+{% endfor %}
+{% endblock %}

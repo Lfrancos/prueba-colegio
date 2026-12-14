@@ -1,0 +1,4 @@
+codigo;nombre;descripcion;orden
+ANT;Antiguos;Estudiante que estuvo en el colegio el año anterior y continúa;1
+NUE;Nuevos;Estudiante que entra por primera vez al colegio;2
+REI;Reintegro;Estudiante que estuvo en el colegio, se retiró y vuelve;3

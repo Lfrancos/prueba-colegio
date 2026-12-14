@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block titulo %}{{ est.nombre }} · Matrícula{% endblock %}
+{% block contenido %}
+<p><a href="{{ url_for('matricula.tablero') }}">← Volver al tablero</a></p>
+<div class="encabezado">
+  <div>
+    <h1>{{ est.nombre }}</h1>
+    <p class="nota">{{ est.codigo }} · {{ est.grado|matricula_grado }} · {{ tipos.get(est.tipo, est.tipo) }} · Familia {{ est.familia }}</p>
+  </div>
+  <div>
+    {% set et = ESTADOS_EST[est.estado] %}<span class="etiqueta {{ et[1] }}">{{ et[0] }}</span>
+    {% if est.cerrada %}<span class="etiqueta verde">Matrícula cerrada</span>{% endif %}
+  </div>
+</div>
+
+<div class="cifras">
+  <div class="cifra"><span class="valor">{{ est.aceptados }} de {{ est.aplican }}</span><span class="rotulo">Documentos aceptados</span></div>
+  <div class="cifra"><span class="valor">{{ est.bloqueando|length }}</span><span class="rotulo">Imprescindibles pendientes</span></div>
+  <div class="cifra"><span class="valor">{{ 'Sí' if est.usa_transporte else 'No' }}</span><span class="rotulo">Usa transporte</span></div>
+  <div class="cifra"><span class="valor">{{ 'Sí' if est.usa_alimentacion else 'No' }}</span><span class="rotulo">Usa alimentación</span></div>
+</div>
+
+<div class="tarjeta">
+  <strong>Responsable:</strong> {{ est.correo_responsable }}
+  {% if hermanos %}<br><strong>Hermanos en el colegio:</strong>
+    {% for h in hermanos %}<a href="{{ url_for('matricula.ficha', codigo=h.codigo) }}">{{ h.nombre }}</a> ({{ h.grado|matricula_grado }}){{ ', ' if not loop.last }}{% endfor %}
+  {% endif %}
+</div>
+
+<h2>Documentos</h2>
+<p class="nota">Documentos que pide la matrícula de tipo {{ tipos.get(est.tipo, est.tipo) }}. Los contratos de transporte y alimentación solo aplican si la familia usa el servicio.</p>
+{% set puede_editar = usuario.puede('matricula', 'edita') and not est.cerrada %}
+<table class="tabla">
+  <thead><tr><th>Documento</th><th>Clase</th><th>Lo valida</th><th>Estado</th>{% if puede_editar %}<th>Revisión</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for d in est.docs %}
+    <tr>
+      <td>{% if d.bloqueando %}<strong>{{ d.nombre }}</strong>{% else %}{{ d.nombre }}{% endif %}</td>
+      <td>
+        {% if d.bloqueando %}<span class="etiqueta rojo">Imprescindible · bloquea</span>
+        {% elif d.bloquea %}<span class="etiqueta">Imprescindible</span>
+        {% else %}<span class="etiqueta gris">Complementario</span>{% endif %}
+      </td>
+      <td>{{ d.quien_valida }}</td>
+      <td>
+        {% set ed = ESTADOS_DOC[d.estado] %}<span class="etiqueta {{ ed[1] }}">{{ ed[0] }}</span>
+        {% if d.estado == 'rechazado' and d.motivo %}<br><small class="nota">Motivo: {{ d.motivo }}</small>{% endif %}
+      </td>
+      {% if puede_editar %}
+      <td>
+        {% if d.estado != 'no_aplica' %}
+        <div class="acciones">
+          {% if d.estado != 'aceptado' %}
+          <form method="post" action="{{ url_for('matricula.revisar_documento', codigo=est.codigo, doc=d.codigo) }}">
+            <input type="hidden" name="accion" value="aceptar">
+            <button class="boton verde">Aceptar</button>
+          </form>
+          {% endif %}
+          <form method="post" action="{{ url_for('matricula.revisar_documento', codigo=est.codigo, doc=d.codigo) }}">
+            <input type="hidden" name="accion" value="rechazar">
+            <input name="motivo" required placeholder="Motivo del rechazo" aria-label="Motivo del rechazo de {{ d.nombre }}">
+            <button class="boton rojo">Rechazar</button>
+          </form>
+        </div>
+        {% endif %}
+      </td>
+      {% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Cierre de la matrícula {{ temporada }}</h2>
+<div class="tarjeta">
+{% if est.cerrada %}
+  <p>La matrícula quedó cerrada{% if est.cerrada_en %} el {{ est.cerrada_en }}{% endif %}{% if est.cerrada_por %} por {{ est.cerrada_por }}{% endif %}.</p>
+  {% if est.faltan %}<p class="nota">Quedan {{ est.faltan|length }} documento(s) complementario(s) por recibir; no impiden el cierre.</p>{% endif %}
+{% elif est.bloqueando %}
+  <div class="aviso error">
+    <strong>Todavía no se puede cerrar.</strong> Faltan estos documentos imprescindibles:
+    <ul>{% for d in est.bloqueando %}<li>{{ d.nombre }} ({{ ESTADOS_DOC[d.estado][0]|lower }})</li>{% endfor %}</ul>
+  </div>
+  {% if usuario.puede('matricula', 'aprueba') %}<button class="boton" disabled title="Faltan documentos imprescindibles">Cerrar matrícula</button>{% endif %}
+{% else %}
+  <p>Todos los documentos imprescindibles están aceptados.{% if est.faltan %} Quedan {{ est.faltan|length }} complementario(s) pendiente(s); no impiden el cierre.{% endif %}</p>
+  {% if usuario.puede('matricula', 'aprueba') %}
+  <form method="post" action="{{ url_for('matricula.cerrar', codigo=est.codigo) }}">
+    <button class="boton verde">Cerrar matrícula</button>
+  </form>
+  {% else %}
+  <p class="nota">El cierre lo hace la líder de Matrícula (nivel aprueba).</p>
+  {% endif %}
+{% endif %}
+</div>
+{% endblock %}

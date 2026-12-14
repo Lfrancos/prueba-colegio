@@ -1,0 +1,41 @@
+codigo;nombre;grado;tipo;familia;correo_responsable;usa_transporte;usa_alimentacion;cerrada;cerrada_por;cerrada_en
+EST-9001;Ana Ejemplo;3;ANT;FAM-101;familia101@ejemplo.com;1;1;0;;
+EST-9002;Bruno Ejemplo;10;ANT;FAM-101;familia101@ejemplo.com;1;1;0;;
+EST-9003;Carla Prueba;K5;ANT;FAM-102;familia102@ejemplo.com;0;1;0;;
+EST-9004;Diego Prueba;3;ANT;FAM-102;familia102@ejemplo.com;0;1;0;;
+EST-9005;Elena Muestra;K4;ANT;FAM-103;familia103@ejemplo.com;1;1;0;;
+EST-9006;Felipe Muestra;8;ANT;FAM-103;familia103@ejemplo.com;1;1;0;;
+EST-9007;Gabriela Modelo;10;NUE;FAM-104;familia104@ejemplo.com;1;1;0;;
+EST-9008;Hugo Modelo;8;NUE;FAM-104;familia104@ejemplo.com;1;1;0;;
+EST-9009;Irene Esquema;9;NUE;FAM-105;familia105@ejemplo.com;1;1;0;;
+EST-9010;Julián Esquema;3;NUE;FAM-105;familia105@ejemplo.com;1;1;0;;
+EST-9011;Laura Simulacro;4;NUE;FAM-106;familia106@ejemplo.com;0;1;0;;
+EST-9012;Mateo Simulacro;K5;NUE;FAM-106;familia106@ejemplo.com;0;1;0;;
+EST-9013;Nora Ensayo;10;NUE;FAM-107;familia107@ejemplo.com;1;0;1;mariana.lopez@prueba-colegio.test;2027-07-05 10:30
+EST-9014;Óscar Ensayo;3;NUE;FAM-107;familia107@ejemplo.com;1;0;0;;
+EST-9015;Paula Borrador;1;NUE;FAM-108;familia108@ejemplo.com;1;0;0;;
+EST-9016;Quique Borrador;10;NUE;FAM-108;familia108@ejemplo.com;1;0;1;mariana.lopez@prueba-colegio.test;2027-07-05 10:30
+EST-9017;Renata Boceto;2;ANT;FAM-109;familia109@ejemplo.com;1;1;1;mariana.lopez@prueba-colegio.test;2027-07-05 10:30
+EST-9018;Samuel Boceto;10;ANT;FAM-109;familia109@ejemplo.com;1;1;0;;
+EST-9019;Tania Maqueta;2;ANT;FAM-110;familia110@ejemplo.com;1;0;1;mariana.lopez@prueba-colegio.test;2027-07-05 10:30
+EST-9020;Ulises Maqueta;7;ANT;FAM-110;familia110@ejemplo.com;1;0;0;;
+EST-9021;Valeria Piloto;9;ANT;FAM-111;familia111@ejemplo.com;0;1;0;;
+EST-9022;Walter Piloto;10;ANT;FAM-111;familia111@ejemplo.com;0;1;0;;
+EST-9023;Ximena Plantilla;K3;ANT;FAM-112;familia112@ejemplo.com;1;1;0;;
+EST-9024;Yago Plantilla;K4;ANT;FAM-112;familia112@ejemplo.com;1;1;0;;
+EST-9025;Zoe Invento;K4;ANT;FAM-113;familia113@ejemplo.com;0;1;0;;
+EST-9026;Alba Invento;6;ANT;FAM-113;familia113@ejemplo.com;0;1;0;;
+EST-9027;Bernardo Quimera;3;ANT;FAM-114;familia114@ejemplo.com;0;1;0;;
+EST-9028;Celia Quimera;5;ANT;FAM-114;familia114@ejemplo.com;0;1;0;;
+EST-9029;Dario Demo;8;ANT;FAM-115;familia115@ejemplo.com;1;1;0;;
+EST-9030;Emma Demo;3;ANT;FAM-115;familia115@ejemplo.com;1;1;0;;
+EST-9031;Fabián Ficción;5;ANT;FAM-116;familia116@ejemplo.com;1;0;0;;
+EST-9032;Gloria Hipótesis;5;ANT;FAM-117;familia117@ejemplo.com;0;1;0;;
+EST-9033;Hernán Prototipo;10;ANT;FAM-118;familia118@ejemplo.com;0;1;0;;
+EST-9034;Inés Esbozo;K5;ANT;FAM-119;familia119@ejemplo.com;0;1;1;mariana.lopez@prueba-colegio.test;2027-07-05 10:30
+EST-9035;Jorge Patrón;K4;ANT;FAM-120;familia120@ejemplo.com;0;1;0;;
+EST-9036;Lucía Molde;8;NUE;FAM-121;familia121@ejemplo.com;1;1;0;;
+EST-9037;Martín Croquis;2;ANT;FAM-122;familia122@ejemplo.com;0;1;0;;
+EST-9038;Nicolás Guion;1;NUE;FAM-123;familia123@ejemplo.com;1;0;0;;
+EST-9039;Olga Libreto;6;REI;FAM-124;familia124@ejemplo.com;1;0;0;;
+EST-9040;Pedro Bosquejo;8;NUE;FAM-125;familia125@ejemplo.com;0;1;1;mariana.lopez@prueba-colegio.test;2027-07-05 10:30

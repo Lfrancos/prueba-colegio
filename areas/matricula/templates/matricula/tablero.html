@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block titulo %}Matrícula {{ temporada }}{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Matrícula {{ temporada }}</h1>
+    <p class="nota">Estado de la temporada por estudiante. Un estudiante queda bloqueado mientras le falte algún documento imprescindible.</p>
+  </div>
+  <div class="acciones">
+    <a class="boton" href="{{ url_for('matricula.familias') }}">Qué le falta a cada familia</a>
+  </div>
+</div>
+
+<div class="filtros">
+  <span class="nota">Tipo de matrícula:</span>
+  <a class="etiqueta {{ '' if not filtro.tipo else 'gris' }}" href="{{ url_for('matricula.tablero', grado=filtro.grado, estado=filtro.estado) }}">Todos</a>
+  {% for codigo, nombre in tipos.items() %}
+  <a class="etiqueta {{ '' if filtro.tipo == codigo else 'gris' }}" href="{{ url_for('matricula.tablero', tipo=codigo, grado=filtro.grado, estado=filtro.estado) }}">{{ nombre }}</a>
+  {% endfor %}
+</div>
+
+<div class="cifras">
+  <div class="cifra"><span class="valor">{{ cifras.total }}</span><span class="rotulo">Estudiantes{% if filtro.tipo %} · {{ tipos[filtro.tipo] }}{% endif %}</span></div>
+  <a class="cifra" href="{{ url_for('matricula.tablero', tipo=filtro.tipo, estado='completa') }}"><span class="valor">{{ cifras.completa }}</span><span class="rotulo">Matrícula completa</span></a>
+  <a class="cifra" href="{{ url_for('matricula.tablero', tipo=filtro.tipo, estado='pendientes') }}"><span class="valor">{{ cifras.pendientes }}</span><span class="rotulo">Con pendientes complementarios</span></a>
+  <a class="cifra" href="{{ url_for('matricula.tablero', tipo=filtro.tipo, estado='bloqueada') }}"><span class="valor">{{ cifras.bloqueada }}</span><span class="rotulo">Bloqueados por un documento imprescindible</span></a>
+  <a class="cifra" href="{{ url_for('matricula.tablero', tipo=filtro.tipo, estado='cerrada') }}"><span class="valor">{{ cifras.cerrada }}</span><span class="rotulo">Matrículas cerradas</span></a>
+</div>
+
+<h2>Avance por grado</h2>
+<table class="tabla">
+  <thead><tr><th>Grado</th><th>Estudiantes</th><th>Completa</th><th>Con pendientes</th><th>Bloqueados</th><th>Cerradas</th><th>Documentos aceptados</th></tr></thead>
+  <tbody>
+  {% for c in por_grado %}
+    <tr>
+      <td><a href="{{ url_for('matricula.tablero', tipo=filtro.tipo, grado=c.grado) }}">{{ c.grado|matricula_grado }}</a></td>
+      <td>{{ c.total }}</td>
+      <td>{{ c.completa }}</td>
+      <td>{{ c.pendientes }}</td>
+      <td>{% if c.bloqueada %}<span class="etiqueta rojo">{{ c.bloqueada }}</span>{% else %}0{% endif %}</td>
+      <td>{{ c.cerrada }}</td>
+      <td><span class="etiqueta {{ 'verde' if c.avance == 100 else ('ambar' if c.avance >= 80 else 'rojo') }}">{{ c.avance }} %</span> <small class="nota">{{ c.aceptados }} de {{ c.aplican }}</small></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7">No hay estudiantes con este filtro.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Estudiantes</h2>
+<form class="filtros" method="get" action="{{ url_for('matricula.tablero') }}">
+  <select name="tipo" aria-label="Tipo de matrícula">
+    <option value="">Todos los tipos</option>
+    {% for codigo, nombre in tipos.items() %}<option value="{{ codigo }}" {{ 'selected' if filtro.tipo == codigo }}>{{ nombre }}</option>{% endfor %}
+  </select>
+  <select name="grado" aria-label="Grado">
+    <option value="">Todos los grados</option>
+    {% for gr in grados %}<option value="{{ gr }}" {{ 'selected' if filtro.grado == gr }}>{{ gr|matricula_grado }}</option>{% endfor %}
+  </select>
+  <select name="estado" aria-label="Estado">
+    <option value="">Todos los estados</option>
+    <option value="bloqueada" {{ 'selected' if filtro.estado == 'bloqueada' }}>Bloqueados</option>
+    <option value="pendientes" {{ 'selected' if filtro.estado == 'pendientes' }}>Con pendientes</option>
+    <option value="completa" {{ 'selected' if filtro.estado == 'completa' }}>Completa</option>
+    <option value="por_cerrar" {{ 'selected' if filtro.estado == 'por_cerrar' }}>Listos para cerrar</option>
+    <option value="cerrada" {{ 'selected' if filtro.estado == 'cerrada' }}>Cerradas</option>
+  </select>
+  <button class="boton">Filtrar</button>
+  {% if filtro.tipo or filtro.grado or filtro.estado %}<a class="boton secundario" href="{{ url_for('matricula.tablero') }}">Quitar filtros</a>{% endif %}
+  <span class="nota">{{ estudiantes|length }} estudiante(s)</span>
+</form>
+
+<table class="tabla">
+  <thead><tr><th>Código</th><th>Estudiante</th><th>Grado</th><th>Tipo</th><th>Familia</th><th>Documentos</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for e in estudiantes %}
+    <tr>
+      <td>{{ e.codigo }}</td>
+      <td>{{ e.nombre }}</td>
+      <td>{{ e.grado|matricula_grado }}</td>
+      <td>{{ tipos.get(e.tipo, e.tipo) }}</td>
+      <td>{{ e.familia }}</td>
+      <td>{{ e.aceptados }} de {{ e.aplican }} aceptados{% if e.bloqueando %}<br><small class="nota">Faltan {{ e.bloqueando|length }} imprescindible(s)</small>{% endif %}</td>
+      <td>
+        {% set et = ESTADOS_EST[e.estado] %}<span class="etiqueta {{ et[1] }}">{{ et[0] }}</span>
+        {% if e.cerrada %}<span class="etiqueta verde">Cerrada</span>{% endif %}
+      </td>
+      <td><a href="{{ url_for('matricula.ficha', codigo=e.codigo) }}">Ver ficha</a></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8">No hay estudiantes con estos filtros.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
