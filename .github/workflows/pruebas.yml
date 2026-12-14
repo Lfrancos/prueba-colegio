@@ -1,0 +1,20 @@
+name: pruebas
+on:
+  pull_request:
+  push:
+    branches: [main, "area/**"]
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Datos reales y secretos
+        run: python scripts/revisar_repo.py
+        env:
+          PALABRAS_PROHIBIDAS: ${{ secrets.PALABRAS_PROHIBIDAS }}
+      - name: Pruebas
+        run: python -m pytest -q

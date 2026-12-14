@@ -1,0 +1,13 @@
+# Quién debe aprobar cambios en cada carpeta.
+# Hoy todo lo aprueba el dueño del repositorio. Cuando cada líder tenga cuenta de GitHub,
+# reemplaza @Lfrancos por su usuario en la línea de su área.
+
+*                       @Lfrancos
+/app/                   @Lfrancos
+/boveda/                @Lfrancos
+/.github/               @Lfrancos
+/areas/compras/         @Lfrancos
+/areas/comunicaciones/  @Lfrancos
+/areas/matricula/       @Lfrancos
+/areas/contabilidad/    @Lfrancos
+**/migraciones/         @Lfrancos
