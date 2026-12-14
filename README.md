@@ -42,36 +42,28 @@ Para volver a empezar con los datos inventados: `python -m scripts.sembrar`.
 Pruebas: `python -m pytest`. Revisión de datos y secretos: `python scripts/revisar_repo.py`.
 
 
-## Cómo trabajamos: ramas por área
+## Cómo trabajamos: ramas cortas y dueños
 
 Es como las sugerencias en Google Docs: nadie escribe directo en lo publicado, todos proponen y alguien acepta.
 
 ```
-main                         lo publicado. Solo Tecnología une aquí.
-├── area/compras             rama del área. La une el líder de Compras.
-│   ├── compras/camilo-proveedores      subrama de una persona
-│   └── compras/carolina-niveles
-├── area/comunicaciones
-│   ├── comunicaciones/diego-plantillas
-│   └── comunicaciones/diana-metricas
-├── area/matricula
-│   └── matricula/martin-recordatorios
-└── area/contabilidad
-    ├── contabilidad/luis-comisiones
-    └── contabilidad/lina-cartera
+main                         lo publicado. Nadie escribe directo.
+├── camilo-proveedores       rama corta de una persona, para un cambio
+├── carolina-niveles
+└── diego-plantillas
 ```
 
 **El recorrido de un cambio**
 
-1. La persona crea su subrama desde la rama de su área: `compras/camilo-proveedores`.
+1. La persona crea una rama corta desde `main`: `camilo-proveedores`.
 2. Le pide el cambio a Claude Code y lo prueba en su computador con datos inventados.
-3. Abre un Pull Request hacia `area/compras`.
-4. El líder del área lo revisa, lo prueba y lo une.
-5. Cuando el área tiene algo listo, abre un Pull Request de `area/compras` hacia `main`.
-6. Las pruebas automáticas corren solas.
-7. Tecnología revisa seguridad y calidad, une y publica.
+3. Abre un Pull Request hacia `main`.
+4. Las pruebas automáticas corren solas.
+5. El líder del área, dueño de su carpeta, lo revisa y lo aprueba.
+6. Si toca algo delicado (base de datos, portal, bóveda), GitHub pide también a Tecnología.
+7. Se une y Tecnología publica.
 
-**Nombres de ramas.** Git no permite tener a la vez una rama `compras` y otra `compras/camilo`, por eso la rama del área lleva el prefijo `area/`.
+Las ramas duran horas o días, no meses: así casi no hay choques. En el colegio será un repositorio por herramienta, con el mismo flujo.
 
 El detalle, con los comandos y qué aprueba quién: [docs/FLUJO-DE-RAMAS.md](docs/FLUJO-DE-RAMAS.md).
 

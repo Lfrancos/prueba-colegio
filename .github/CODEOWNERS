@@ -3,8 +3,10 @@
 # Cómo se lee: la última línea que coincide con un archivo es la que manda.
 # - Dentro de su carpeta, aprueba el líder del área o Tecnología.
 # - Todo lo demás (portal, bóveda, migraciones, .github) solo lo aprueba Tecnología.
-# - Hacia main, el líder abre el PR desde area/<area>. Como nadie aprueba su propio PR,
-#   ahí solo puede aprobar Tecnología.
+# - Cada persona abre su PR desde una rama corta directo a main. Si toca solo su carpeta,
+#   basta el líder del área; si toca algo de Tecnología, también aprueba Tecnología.
+# - En el colegio será un repositorio por herramienta: el líder es dueño de todo el repositorio
+#   y Tecnología de las carpetas delicadas.
 #
 # Hoy todos son @Lfrancos de ejemplo. Cuando cada persona tenga usuario de GitHub,
 # cambia @Lfrancos por su usuario en su línea (y TECNOLOGÍA por Fabio y Freddy).
