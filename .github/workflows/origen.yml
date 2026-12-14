@@ -1,0 +1,32 @@
+# Revisa de dónde viene cada Pull Request:
+# - a main solo llega desde una rama de área (area/<area>) o de Tecnología (tecnologia/<tema>);
+# - a area/<area> solo llega desde una subrama de esa área (<area>/<persona>-<tema>).
+# Así nadie se salta al líder del área ni a Tecnología.
+name: origen
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+jobs:
+  origen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Revisar rama de origen y destino
+        env:
+          DESTINO: ${{ github.base_ref }}
+          ORIGEN: ${{ github.head_ref }}
+        run: |
+          echo "PR de «$ORIGEN» hacia «$DESTINO»"
+          case "$DESTINO" in
+            main)
+              case "$ORIGEN" in
+                area/*|tecnologia/*) echo "Bien: llega desde una rama de área o de Tecnología." ;;
+                *) echo "::error::A main solo llegan PR desde area/<area> o tecnologia/<tema>. Abre el PR hacia la rama de tu área."; exit 1 ;;
+              esac ;;
+            area/*)
+              AREA="${DESTINO#area/}"
+              case "$ORIGEN" in
+                "$AREA"/*|main) echo "Bien: llega desde una subrama de $AREA." ;;
+                *) echo "::error::A $DESTINO solo llegan PR desde subramas $AREA/<persona>-<tema>."; exit 1 ;;
+              esac ;;
+            *) echo "Destino libre." ;;
+          esac

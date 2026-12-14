@@ -76,12 +76,31 @@ Cuando el área tiene algo listo, el líder abre un PR de `area/compras` hacia `
 - Todo lo que llegue a `main`.
 
 
+## Cómo lo hace cumplir GitHub
+
+Tres piezas, todas en el repositorio:
+
+1. **Dueños por carpeta** (`.github/CODEOWNERS`): cada carpeta de área tiene a su líder como dueño, y Tecnología es dueña de todo lo demás (portal, bóveda, migraciones, `.github/`). GitHub pide la aprobación del dueño en cada Pull Request.
+2. **Chequeo de origen** (`.github/workflows/origen.yml`): a `area/compras` solo llegan PR desde `compras/<persona>-<tema>`, y a `main` solo desde `area/<area>` o `tecnologia/<tema>`. Si alguien se salta un paso, el chequeo sale en rojo.
+3. **Reglas de rama** (`docs/reglas/`): exigen PR, la aprobación del dueño, y las pruebas y el chequeo de origen en verde.
+
+Cómo queda:
+
+| PR | Quién lo puede aprobar |
+|---|---|
+| `compras/camilo-proveedores` → `area/compras`, solo cambia `areas/compras/` | Líder de Compras o Tecnología |
+| El mismo PR, pero toca una migración o el portal | Solo Tecnología |
+| `area/compras` → `main`, lo abre el líder | Solo Tecnología (nadie aprueba su propio PR) |
+| `compras/camilo-proveedores` → `main` | Nadie: el chequeo de origen lo bloquea |
+
+
 ## Configuración en GitHub (Tecnología, una vez)
 
-1. Crear las ramas de área desde `main`: `area/compras`, `area/comunicaciones`, `area/matricula`, `area/contabilidad`.
-2. Settings → Rules → Rulesets, una regla para `main`: exigir PR, 1 aprobación de un dueño de código, pruebas en verde, sin force push.
-3. Otra regla para `area/*`: exigir PR y 1 aprobación.
-4. Editar `.github/CODEOWNERS` con la cuenta de cada líder de área.
-5. Invitar a cada persona como colaboradora con permiso de escritura.
+1. Settings → Rules → Rulesets → New ruleset → **Import a ruleset**: sube `docs/reglas/regla-main.json` y toca Create. Repite con `docs/reglas/regla-areas.json`.
+2. Settings → Collaborators: invita a cada persona con permiso **Write** (el dueño de una carpeta necesita permiso de escritura).
+3. En `.github/CODEOWNERS`, cambia `@Lfrancos` por el usuario de GitHub de cada líder en la línea de su área, y por los de Tecnología en las demás. Ese cambio va por PR, como todo.
+4. Una rama de área nueva (por ejemplo Transporte): crea `area/transporte` desde `main`, la carpeta `areas/transporte/` y su línea en CODEOWNERS. La regla `area/*` la cubre sola.
 
-En el plan gratuito de GitHub estas reglas funcionan en repositorios públicos. En privados hace falta el plan Team.
+Las reglas dejan como excepción al administrador del repositorio, para poder destrabar en una emergencia o en una demo.
+
+En el plan gratuito de GitHub estas reglas funcionan en repositorios públicos. En privados hace falta el plan Team, y en el colegio, con una organización, los dueños pueden ser equipos (`@colegio/tecnologia`, `@colegio/compras`).

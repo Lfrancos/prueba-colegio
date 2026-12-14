@@ -1,13 +1,31 @@
-# Quién debe aprobar cambios en cada carpeta.
-# Hoy todo lo aprueba el dueño del repositorio. Cuando cada líder tenga cuenta de GitHub,
-# reemplaza @Lfrancos por su usuario en la línea de su área.
+# Quién aprueba cambios en cada carpeta. GitHub pide la aprobación de un dueño en cada Pull Request.
+#
+# Cómo se lee: la última línea que coincide con un archivo es la que manda.
+# - Dentro de su carpeta, aprueba el líder del área o Tecnología.
+# - Todo lo demás (portal, bóveda, migraciones, .github) solo lo aprueba Tecnología.
+# - Hacia main, el líder abre el PR desde area/<area>. Como nadie aprueba su propio PR,
+#   ahí solo puede aprobar Tecnología.
+#
+# Hoy todos son @Lfrancos de ejemplo. Cuando cada persona tenga usuario de GitHub,
+# cambia @Lfrancos por su usuario en su línea (y TECNOLOGÍA por Fabio y Freddy).
 
-*                       @Lfrancos
-/app/                   @Lfrancos
-/boveda/                @Lfrancos
-/.github/               @Lfrancos
-/areas/compras/         @Lfrancos
-/areas/comunicaciones/  @Lfrancos
-/areas/matricula/       @Lfrancos
-/areas/contabilidad/    @Lfrancos
-**/migraciones/         @Lfrancos
+# TECNOLOGÍA: todo el repositorio
+*                         @Lfrancos
+
+# LÍDER DE COMPRAS (ejemplo: Carolina Mejía) + Tecnología
+/areas/compras/           @Lfrancos
+
+# LÍDER DE COMUNICACIONES (ejemplo: Daniela Rueda) + Tecnología
+/areas/comunicaciones/    @Lfrancos
+
+# LÍDER DE MATRÍCULA (ejemplo: Mariana López) + Tecnología
+/areas/matricula/         @Lfrancos
+
+# LÍDER DE CONTABILIDAD (ejemplo: Lucía Herrera) + Tecnología
+/areas/contabilidad/      @Lfrancos
+
+# Siempre Tecnología, aunque esté dentro de un área
+**/migraciones/           @Lfrancos
+/.github/                 @Lfrancos
+/app/                     @Lfrancos
+/boveda/                  @Lfrancos
