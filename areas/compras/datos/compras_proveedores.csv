@@ -1,5 +1,5 @@
 nit;nombre;categoria;correo;estado;nota
-900000101;Papelería Ejemplo S.A.S.;Papelería y útiles;ordenes@papeleria-ejemplo.test;Activo;
+900000101;Papelería Ejemplo S.A.S.;Papelería y útiles;ordenes@papeleria-ejemplo.test;Activo;Entrega en 3 días hábiles
 900000102;Tecnología de Prueba Ltda.;Tecnología;ventas@tecnologia-prueba.test;Activo;
 900000103;Deportes Ficticios S.A.S.;Deportes;pedidos@deportes-ficticios.test;Activo;
 900000104;Aseo Demo S.A.S.;Aseo y cafetería;ordenes@aseo-demo.test;Activo;
