@@ -42,15 +42,15 @@ sin Tecnología. Las skills de flow leen esta sección primero y la siguen por e
   después qué tiene que decidir o hacer. Lo que se escribe en el repositorio sí va preciso.
 - **Language:** español, en todo lo que se escribe en el repositorio (planes, commits, PR).
 - **Owner:** la persona del área que pide el cambio. Decide lo que ve el usuario, las reglas de
-  su proceso y los textos. Claude decide lo técnico y anota la razón. El dueño de la carpeta en
-  `.github/CODEOWNERS` (líder del área o Tecnología) revisa y une. (regla del colegio)
+  su proceso y los textos y da el visto bueno. Claude decide lo técnico y anota la razón.
+  **Tecnología** revisa, une y publica (`.github/CODEOWNERS`). (regla del colegio)
 - **Base branch:** `main`. Nadie escribe directo en `main`. (regla del colegio)
 - **Board:** `docs/plans/README.md` (Now / To try / Next / Loose ends / Parked / Done).
 - **Plans:** `docs/plans/<slug>.md`, con la plantilla del final del tablero. Terminados a
   `docs/plans/done/`.
-- **Branches and commits:** una rama corta por persona y tema, `<nombre>-<tema>` desde `main`
-  (por ejemplo `camilo-proveedores`; un plan solo, `<nombre>-plan-<tema>`), como dice
-  `CLAUDE.md`. Nunca `feat/`, `fix/` ni `docs/`. Commits en español que dicen qué cambió y por
+- **Branches and commits:** una rama corta por cambio, `area/<tema-corto>` desde `main`
+  (por ejemplo `area/filtro-proveedores`; un plan solo, `area/plan-<tema-corto>`), como en el
+  kit 00. Nunca `feat/`, `fix/` ni `docs/`. Commits en español que dicen qué cambió y por
   qué, con el área al inicio («Compras: …»). (regla del colegio)
 - **Commands:**
   - Install: `pip install -r requirements-dev.txt`
@@ -79,8 +79,8 @@ sin Tecnología. Las skills de flow leen esta sección primero y la siguen por e
 - **Merging:** Claude **nunca une** a `main` en este repositorio, ni siquiera con un «publícalo»,
   ni el PR de `/flow:setup`. Publicar aquí es **abrir el Pull Request y dejarlo listo**: el paso
   `ship` llega hasta «mark the PR ready» con su evidencia y termina con `RESULT: WAITING`
-  («esperando la revisión del dueño»). El dueño de la carpeta revisa y une. Los planes llevan
-  siempre la línea `**Merge:** el dueño de la carpeta revisa y une; Claude deja el PR listo.` En
+  («esperando la revisión de Tecnología»). Tecnología revisa y une; el área da el visto bueno.
+  Los planes llevan siempre la línea `**Merge:** Tecnología revisa y une; Claude deja el PR listo.` En
   la entrevista no se pregunta quién une. Un plan con varias fases avanza una fase por PR: la
   siguiente arranca cuando la anterior está unida. (regla del colegio)
 - **What a merge does here:** unir a `main` publica la demo en Vercel

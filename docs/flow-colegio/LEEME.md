@@ -19,8 +19,7 @@ Guía de instalación paso a paso: [INSTALAR.md](INSTALAR.md).
 
 Si un repositorio usa otra forma de nombrar ramas o quién une, se cambia en dos sitios y en nada
 más: la línea «Branches and commits» o «Merging» del adaptador y la regla 1 o 2 de `claude-md.md`.
-Ejemplo: este repositorio de prueba usa ramas `<nombre>-<tema>` y une el dueño de cada carpeta
-(ver `AGENTS.md` en la raíz).
+Ejemplo de instalación completa: `AGENTS.md` y `CLAUDE.md` en la raíz de este repositorio.
 
 Los comandos de flow no vienen aquí: los trae el plugin oficial
 ([github.com/Lfrancos/flow](https://github.com/Lfrancos/flow)) y `/flow:setup` los copia dentro de

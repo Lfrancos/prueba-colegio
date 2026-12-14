@@ -3,7 +3,7 @@
 > **Empieza cada sesión aquí** (o escribe `/resume`, que lee esta página por ti). Es el tablero de
 > todos los planes del repositorio. Las reglas de flow para este repositorio están en
 > [AGENTS.md](../../AGENTS.md), sección «Workflow Adapter»: aquí Claude deja cada PR listo y el
-> dueño de la carpeta lo une. Los títulos de las secciones quedan en inglés porque los comandos de
+> Tecnología lo une. Los títulos de las secciones quedan en inglés porque los comandos de
 > flow los buscan por ese nombre.
 
 ## How this folder works
@@ -109,7 +109,7 @@ Adds to the standing lists in `AGENTS.md` §Workflow Adapter; never removes a st
 
 **Stops (the piece parks for the owner):** …
 
-**Merge:** el dueño de la carpeta revisa y une; Claude deja el PR listo. | (si aplica) El PR se abre después de que la persona vio <qué>, porque <por qué Claude no puede comprobarlo>.
+**Merge:** Tecnología revisa y une; Claude deja el PR listo. | (si aplica) El PR se abre después de que la persona vio <qué>, porque <por qué Claude no puede comprobarlo>.
 
 ## Acceptance criteria
 Observable from outside by someone who did not build it, and each one fails today.
