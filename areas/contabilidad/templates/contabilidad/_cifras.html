@@ -1,0 +1,10 @@
+{% set cq = est.cuadre %}
+<div class="cifras">
+  <div class="cifra"><span class="valor">{{ est.extracto|length }}</span><span class="rotulo">Movimientos del banco</span></div>
+  <div class="cifra"><span class="valor">{{ est.libro|length }}</span><span class="rotulo">Movimientos en libros</span></div>
+  <div class="cifra"><span class="valor">{{ est.cruces|length }}</span><span class="rotulo">Parejas conciliadas</span></div>
+  <div class="cifra"><span class="valor">{{ est.pend_banco|length + est.pend_libro|length }}</span><span class="rotulo">Partidas pendientes ({{ est.pend_banco|length }} banco · {{ est.pend_libro|length }} libros)</span></div>
+  <div class="cifra"><span class="valor">{{ cq.diferencia|cop_contabilidad }}</span><span class="rotulo">Diferencia banco − libros</span></div>
+  <div class="cifra"><span class="valor">{{ cq.sin_explicar|cop_contabilidad }}</span><span class="rotulo">Sin explicar
+    {% if cq.sin_explicar == 0 %}<span class="etiqueta verde">Cuadra</span>{% else %}<span class="etiqueta rojo">No cuadra</span>{% endif %}</span></div>
+</div>

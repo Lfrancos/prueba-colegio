@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block titulo %}Conciliación {{ est.periodo.nombre }}{% endblock %}
+{% block contenido %}
+{% set p = est.periodo %}{% set cq = est.cuadre %}
+<p class="nota"><a href="{{ url_for('contabilidad.inicio') }}">Contabilidad</a> › {{ p.nombre }}</p>
+<div class="encabezado">
+  <div>
+    <h1>{{ p.nombre }} · {{ p.banco }}, {{ p.cuenta }}</h1>
+    <p class="nota">Cuenta contable {{ p.cuenta_contable }} · del {{ p.fecha_inicio }} al {{ p.fecha_fin }}</p>
+  </div>
+  {% if est.abierto %}<span class="etiqueta ambar">Abierto</span>{% else %}<span class="etiqueta verde">Cerrado</span>{% endif %}
+</div>
+
+{% if not est.abierto %}
+<div class="aviso exito"><strong>Conciliación cerrada</strong> por {{ p.cerrado_por }} el {{ p.cerrado_en }}. {{ p.resumen_cierre }}</div>
+{% endif %}
+
+{% include "contabilidad/_cifras.html" %}
+
+<div class="acciones">
+  {% if est.abierto and usuario.puede('contabilidad', 'edita') %}
+  <form method="post" action="{{ url_for('contabilidad.cruzar_automatico', pid=p.id) }}">
+    <button class="boton verde">Cruzar automáticamente</button>
+  </form>
+  {% endif %}
+  <a class="boton secundario" href="{{ url_for('contabilidad.pendientes', pid=p.id) }}">Revisar pendientes ({{ est.pend_banco|length + est.pend_libro|length }})</a>
+  <a class="boton secundario" href="{{ url_for('contabilidad.exportar', pid=p.id) }}">Exportar partidas conciliatorias (CSV)</a>
+</div>
+
+<h2>Cuadre</h2>
+<table class="tabla">
+  <tr><td>Saldo según libros al {{ p.fecha_fin }}</td><td>{{ cq.saldo_libro|cop_contabilidad }}</td></tr>
+  <tr><td>Más: movimientos del banco que no están en libros ({{ est.pend_banco|length }})</td><td>{{ cq.suma_pendientes_banco|cop_contabilidad }}</td></tr>
+  <tr><td>Menos: movimientos de libros que el banco no muestra ({{ est.pend_libro|length }})</td><td>{{ (-cq.suma_pendientes_libro)|cop_contabilidad }}</td></tr>
+  <tr><td><strong>Saldo conciliado</strong></td><td><strong>{{ (cq.saldo_libro + cq.explicada)|cop_contabilidad }}</strong></td></tr>
+  <tr><td>Saldo según extracto del banco</td><td>{{ cq.saldo_banco|cop_contabilidad }}</td></tr>
+  <tr><td><strong>Diferencia sin explicar</strong></td><td><strong>{{ cq.sin_explicar|cop_contabilidad }}</strong>
+    {% if cq.sin_explicar == 0 %}<span class="etiqueta verde">Cuadra</span>{% else %}<span class="etiqueta rojo">No cuadra</span>{% endif %}</td></tr>
+</table>
+
+{% if est.abierto and usuario.puede('contabilidad', 'aprueba') %}
+<h2>Cerrar el período</h2>
+{% if cq.sin_explicar == 0 %}
+<p class="nota">La diferencia entre banco y libros está explicada por las partidas pendientes. Al cerrar, la conciliación queda en solo lectura con su resumen.</p>
+<form method="post" action="{{ url_for('contabilidad.cerrar', pid=p.id) }}">
+  <button class="boton">Cerrar conciliación de {{ p.nombre }}</button>
+</form>
+{% else %}
+<p class="nota">Para cerrar, la diferencia sin explicar debe ser $ 0. Revisa los cruces y las partidas pendientes.</p>
+{% endif %}
+{% endif %}
+
+<h2>Parejas conciliadas</h2>
+<div class="filtros">
+  <a class="etiqueta {{ '' if not regla else 'gris' }}" href="{{ url_for('contabilidad.periodo', pid=p.id) }}">Todas ({{ est.cruces|length }})</a>
+  {% for clave, texto in reglas.items() %}
+  <a class="etiqueta {{ '' if regla == clave else 'gris' }}" href="{{ url_for('contabilidad.periodo', pid=p.id, regla=clave) }}">{{ texto }} ({{ est.por_regla[clave] }})</a>
+  {% endfor %}
+</div>
+{% if cruces %}
+<table class="tabla">
+  <thead><tr><th>Banco</th><th>Libros</th><th>Valor</th><th>Regla</th>{% if est.abierto and usuario.puede('contabilidad', 'edita') %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for c in cruces %}
+  <tr>
+    <td>{{ c.extracto.fecha }}<br><small>{{ c.extracto.descripcion }}</small></td>
+    <td>{{ c.libro.fecha }} · {{ c.libro.comprobante }}-{{ c.libro.numero }}<br><small>{{ c.libro.tercero_nombre }} · {{ c.libro.referencia }}</small></td>
+    <td>{{ c.extracto.valor|cop_contabilidad }}</td>
+    <td><span class="etiqueta {{ {'referencia': 'verde', 'valor_fecha': 'ambar', 'manual': 'gris'}[c.regla] }}">{{ c.regla_texto }}</span></td>
+    {% if est.abierto and usuario.puede('contabilidad', 'edita') %}
+    <td><form method="post" action="{{ url_for('contabilidad.deshacer', cid=c.id) }}"><button class="boton secundario">Deshacer</button></form></td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="nota">Aún no hay parejas. {% if est.abierto and usuario.puede('contabilidad', 'edita') %}Usa «Cruzar automáticamente» para empezar.{% endif %}</p>
+{% endif %}
+{% endblock %}

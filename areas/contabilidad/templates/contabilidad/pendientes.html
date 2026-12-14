@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block titulo %}Pendientes {{ est.periodo.nombre }}{% endblock %}
+{% block contenido %}
+{% set p = est.periodo %}{% set cq = est.cuadre %}
+{% set puede_editar = est.abierto and usuario.puede('contabilidad', 'edita') %}
+<p class="nota"><a href="{{ url_for('contabilidad.inicio') }}">Contabilidad</a> › <a href="{{ url_for('contabilidad.periodo', pid=p.id) }}">{{ p.nombre }}</a> › Pendientes</p>
+<div class="encabezado">
+  <div>
+    <h1>Partidas pendientes · {{ p.nombre }}</h1>
+    <p class="nota">{{ p.banco }}, {{ p.cuenta }}. Lo que el cruce automático no pudo emparejar, con su tipo de partida conciliatoria.</p>
+  </div>
+  {% if est.abierto %}<span class="etiqueta ambar">Abierto</span>{% else %}<span class="etiqueta verde">Cerrado · solo lectura</span>{% endif %}
+</div>
+
+{% if puede_editar %}
+<p class="nota">Para un cruce manual, elige una línea del banco y un movimiento de libros del mismo valor y pulsa «Cruzar seleccionadas».</p>
+<form method="post" action="{{ url_for('contabilidad.cruce_manual', pid=p.id) }}">
+{% endif %}
+<div class="encabezado">
+  <div class="tarjeta">
+    <h2>En el banco, no en libros ({{ est.pend_banco|length }} · {{ cq.suma_pendientes_banco|cop_contabilidad }})</h2>
+    <table class="tabla">
+      <thead><tr>{% if puede_editar %}<th></th>{% endif %}<th>Fecha</th><th>Descripción</th><th>Valor</th></tr></thead>
+      <tbody>
+      {% for e in est.pend_banco %}
+      <tr>
+        {% if puede_editar %}<td><input type="radio" name="extracto_id" value="{{ e.id }}" id="e{{ e.id }}"></td>{% endif %}
+        <td>{{ e.fecha }}</td>
+        <td><label for="e{{ e.id }}">{{ e.descripcion }}</label>{% if e.referencia %}<br><small>Ref. {{ e.referencia }}</small>{% endif %}<br><span class="etiqueta ambar">{{ e.tipo }}</span></td>
+        <td>{{ e.valor|cop_contabilidad }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="nota">Nada pendiente en el banco.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="tarjeta">
+    <h2>En libros, no en el banco ({{ est.pend_libro|length }} · {{ cq.suma_pendientes_libro|cop_contabilidad }})</h2>
+    <table class="tabla">
+      <thead><tr>{% if puede_editar %}<th></th>{% endif %}<th>Fecha</th><th>Documento</th><th>Valor</th></tr></thead>
+      <tbody>
+      {% for m in est.pend_libro %}
+      <tr>
+        {% if puede_editar %}<td><input type="radio" name="libro_id" value="{{ m.id }}" id="l{{ m.id }}"></td>{% endif %}
+        <td>{{ m.fecha }}</td>
+        <td><label for="l{{ m.id }}">{{ m.comprobante }}-{{ m.numero }} · {{ m.detalle }}</label><br><small>{{ m.tercero_nombre }} · NIT {{ m.tercero_nit }}{% if m.referencia %} · Ref. {{ m.referencia }}{% endif %}</small><br><span class="etiqueta ambar">{{ m.tipo }}</span></td>
+        <td>{{ m.valor|cop_contabilidad }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="nota">Nada pendiente en libros.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% if puede_editar %}
+<div class="acciones">
+  <button class="boton verde">Cruzar seleccionadas</button>
+  <a class="boton secundario" href="{{ url_for('contabilidad.periodo', pid=p.id) }}">Volver al resumen</a>
+</div>
+</form>
+{% else %}
+<div class="acciones"><a class="boton secundario" href="{{ url_for('contabilidad.periodo', pid=p.id) }}">Volver al resumen</a></div>
+{% endif %}
+
+{% set manuales = est.cruces|selectattr('regla', 'equalto', 'manual')|list %}
+{% if manuales %}
+<h2>Cruces manuales</h2>
+<table class="tabla">
+  <thead><tr><th>Banco</th><th>Libros</th><th>Valor</th><th>Hecho por</th>{% if puede_editar %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for c in manuales %}
+  <tr>
+    <td>{{ c.extracto.fecha }} · {{ c.extracto.descripcion }}</td>
+    <td>{{ c.libro.fecha }} · {{ c.libro.comprobante }}-{{ c.libro.numero }}</td>
+    <td>{{ c.extracto.valor|cop_contabilidad }}</td>
+    <td>{{ c.creado_por }}</td>
+    {% if puede_editar %}
+    <td><form method="post" action="{{ url_for('contabilidad.deshacer', cid=c.id) }}"><input type="hidden" name="volver" value="pendientes"><button class="boton secundario">Deshacer</button></form></td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}
