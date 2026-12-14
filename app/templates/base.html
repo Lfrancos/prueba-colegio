@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Portal{% endblock %} · {{ colegio }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="{{ url_for('inicio') }}"><span class="logo">CP</span> {{ colegio }}</a>
+    {% if usuario %}
+    <nav class="menu">
+      {% for a in areas if usuario.nivel_en(a.clave) %}
+        <a href="/{{ a.clave }}/" class="{{ 'activo' if request.path.startswith('/' ~ a.clave ~ '/') }}">{{ a.nombre }}</a>
+      {% endfor %}
+      {% if usuario.es_ti %}
+        <a href="{{ url_for('boveda.inicio') }}" class="{{ 'activo' if request.path.startswith('/boveda') }}">Bóveda</a>
+        <a href="{{ url_for('registro') }}" class="{{ 'activo' if request.path == '/registro' }}">Registro</a>
+      {% endif %}
+    </nav>
+    <div class="quien">
+      <span class="avatar">{{ usuario.iniciales }}</span>
+      <span><strong>{{ usuario.nombre }}</strong><br><small>{{ usuario.cargo }}</small></span>
+      <form method="post" action="{{ url_for('salir') }}"><button class="boton secundario">Salir</button></form>
+    </div>
+    {% endif %}
+  </header>
+  <main class="contenido">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, m in mensajes %}<div class="aviso {{ categoria }}">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="pie">Datos inventados · versión {{ version }}</footer>
+</body>
+</html>

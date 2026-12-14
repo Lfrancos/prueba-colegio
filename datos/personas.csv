@@ -1,0 +1,15 @@
+correo;nombre;cargo;area;es_ti
+tomas.ibanez@prueba-colegio.test;Tomás Ibáñez;Coordinador de Tecnología;tecnologia;1
+teresa.ortiz@prueba-colegio.test;Teresa Ortiz;Seguridad de la información;tecnologia;1
+rosa.villamil@prueba-colegio.test;Rosa Villamil;Vicerrectora;rectoria;0
+carolina.mejia@prueba-colegio.test;Carolina Mejía;Líder de Compras;compras;0
+camilo.restrepo@prueba-colegio.test;Camilo Restrepo;Analista de Compras;compras;0
+daniela.rueda@prueba-colegio.test;Daniela Rueda;Líder de Comunicaciones;comunicaciones;0
+diego.salas@prueba-colegio.test;Diego Salas;Diseñador de Comunicaciones;comunicaciones;0
+diana.paredes@prueba-colegio.test;Diana Paredes;Community manager;comunicaciones;0
+mariana.lopez@prueba-colegio.test;Mariana López;Líder de Matrícula;matricula;0
+martin.quintero@prueba-colegio.test;Martín Quintero;Auxiliar de Matrícula;matricula;0
+lucia.herrera@prueba-colegio.test;Lucía Herrera;Contadora;contabilidad;0
+luis.cardenas@prueba-colegio.test;Luis Cárdenas;Auxiliar contable;contabilidad;0
+lina.vargas@prueba-colegio.test;Lina Vargas;Analista de cartera;contabilidad;0
+pablo.nunez@prueba-colegio.test;Pablo Núñez;Docente de Primaria;academico;0

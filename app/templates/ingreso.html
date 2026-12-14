@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Ingreso{% endblock %}
+{% block contenido %}
+<section class="ingreso">
+  <h1>Ingreso de prueba</h1>
+  <p class="nota">En el colegio aquí va «Entrar con Microsoft 365». En esta versión eliges una persona inventada para ver la plataforma con sus permisos.</p>
+  <form method="post" action="{{ url_for('entrar') }}">
+    <input type="hidden" name="siguiente" value="{{ siguiente }}">
+    <div class="personas">
+    {% for p in personas %}
+      <button class="persona" name="correo" value="{{ p.correo }}">
+        <strong>{{ p.nombre }}</strong>
+        <span>{{ p.cargo }}</span>
+        {% if p.es_ti %}<span class="etiqueta rojo">Tecnología</span>{% endif %}
+      </button>
+    {% endfor %}
+    </div>
+  </form>
+</section>
+{% endblock %}

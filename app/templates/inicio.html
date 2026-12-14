@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<h1>Hola, {{ usuario.nombre.split()[0] }}</h1>
+<p class="nota">Estas son las herramientas a las que tienes acceso.</p>
+<div class="tarjetas">
+  {% for a in visibles %}
+  <a class="tarjeta" href="/{{ a.clave }}/">
+    <h2>{{ a.nombre }}</h2>
+    <p>{{ a.descripcion }}</p>
+    <span class="etiqueta">Tu nivel: {{ usuario.nivel_en(a.clave) }}</span>
+  </a>
+  {% else %}
+  <p>Todavía no tienes herramientas asignadas. Pídele acceso al líder de tu área.</p>
+  {% endfor %}
+  {% if usuario.es_ti %}
+  <a class="tarjeta ti" href="{{ url_for('boveda.inicio') }}">
+    <h2>Bóveda</h2>
+    <p>Copia nocturna de los sistemas del colegio. Solo Tecnología.</p>
+  </a>
+  {% endif %}
+</div>
+{% endblock %}

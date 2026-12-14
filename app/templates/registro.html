@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Registro de cambios{% endblock %}
+{% block contenido %}
+<h1>Registro de cambios</h1>
+<p class="nota">Cada cambio queda aquí y no se puede borrar ni editar.</p>
+<table class="tabla">
+  <thead><tr><th>Cuándo</th><th>Área</th><th>Acción</th><th>Detalle</th><th>Quién</th></tr></thead>
+  <tbody>
+  {% for f in filas %}
+    <tr><td>{{ f.momento }}</td><td>{{ f.area }}</td><td>{{ f.accion }}</td><td>{{ f.detalle }}</td><td>{{ f.correo }}</td></tr>
+  {% else %}
+    <tr><td colspan="5">Sin cambios todavía.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
