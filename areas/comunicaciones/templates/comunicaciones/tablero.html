@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Comunicaciones{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Comunicaciones</h1>
+    <p class="nota">Solicitudes de piezas, su avance y lo que ya se publicó.</p>
+  </div>
+  {% if usuario.puede('comunicaciones', 'edita') %}
+  <div class="acciones"><a class="boton" href="{{ url_for('comunicaciones.nueva_pieza') }}">Nueva solicitud</a></div>
+  {% endif %}
+</div>
+{% set activo = 'tablero' %}{% include "comunicaciones/_menu.html" %}
+
+<div class="cifras">
+  <div class="cifra"><span class="valor">{{ cifras.produccion }}</span><span class="rotulo">Piezas en producción</span></div>
+  <div class="cifra"><span class="valor">{{ cifras.por_aprobar }}</span><span class="rotulo">Por aprobar</span></div>
+  <div class="cifra"><span class="valor">{{ cifras.publicadas_mes }}</span><span class="rotulo">Publicadas este mes</span></div>
+  <div class="cifra"><span class="valor">{{ "{:,}".format(cifras.alcance).replace(",", ".") }}</span><span class="rotulo">Alcance total en redes</span></div>
+</div>
+
+{% if por_aprobar and usuario.puede('comunicaciones', 'aprueba') %}
+<div class="aviso">Tienes {{ por_aprobar|length }} pieza{{ 's' if por_aprobar|length != 1 }} esperando tu aprobación:
+  {% for p in por_aprobar %}<a href="{{ url_for('comunicaciones.pieza', pieza_id=p.id) }}">{{ p.titulo }}</a>{{ ", " if not loop.last }}{% endfor %}.
+</div>
+{% endif %}
+
+<h2>Calendario de piezas pendientes</h2>
+<p class="nota">Piezas que aún no se publican, ordenadas por la fecha del evento.</p>
+{% for mes, lista in por_mes.items() %}
+<h2>{{ nombre_mes(mes) }}</h2>
+<table class="tabla">
+  <thead><tr><th>Fecha del evento</th><th>Pieza</th><th>Tipo</th><th>Idiomas</th><th>Canal</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for p in lista %}
+    <tr>
+      <td>{{ p.fecha_evento or "Sin fecha" }}{% if p.fecha_evento and p.fecha_evento < hoy %} <span class="etiqueta rojo">Fecha pasada</span>{% endif %}</td>
+      <td><a href="{{ url_for('comunicaciones.pieza', pieza_id=p.id) }}">{{ p.titulo }}</a></td>
+      <td>{{ TIPOS.get(p.tipo, p.tipo) }}</td>
+      <td>{{ p.idiomas|upper|replace(",", " · ") }}</td>
+      <td>{{ p.canal }}</td>
+      <td><span class="etiqueta {{ p.estado|com_color }}">{{ p.estado|com_estado }}</span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="tarjeta vacio">No hay piezas pendientes. Todo lo solicitado ya se publicó.</div>
+{% endfor %}
+{% endblock %}

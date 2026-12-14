@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block titulo %}{{ p.titulo }} · Comunicaciones{% endblock %}
+{% block contenido %}
+<p><a href="{{ url_for('comunicaciones.piezas') }}">← Volver a piezas</a></p>
+<div class="encabezado">
+  <div>
+    <h1>{{ p.titulo }}</h1>
+    <p class="nota">Pieza #{{ p.id }} · {{ TIPOS.get(p.tipo, p.tipo) }} · solicitada por {{ p.solicitante }} el {{ p.creada_en }}</p>
+  </div>
+  <span class="etiqueta {{ p.estado|com_color }}">{{ p.estado|com_estado }}</span>
+</div>
+
+{% if p.estado == 'devuelta' and p.ultimo_comentario %}
+<div class="aviso error"><strong>Devuelta:</strong> {{ p.ultimo_comentario }}</div>
+{% endif %}
+
+<div class="tarjeta">
+  <table class="tabla">
+    <tr><th>Fecha del evento</th><td>{{ p.fecha_evento or "Sin fecha" }}</td></tr>
+    <tr><th>Público</th><td>{{ p.publico }}</td></tr>
+    <tr><th>Idiomas</th><td>{% for i in p.idiomas.split(",") %}<span class="etiqueta">{{ IDIOMAS.get(i, i) }}</span> {% endfor %}</td></tr>
+    <tr><th>Canal</th><td>{{ p.canal }}</td></tr>
+    <tr><th>Qué debe decir</th><td>{{ p.descripcion or "Sin descripción." }}</td></tr>
+    {% if p.fecha_publicacion %}<tr><th>Publicada el</th><td>{{ p.fecha_publicacion }}</td></tr>{% endif %}
+  </table>
+</div>
+
+<h2>Siguiente paso</h2>
+{% if not siguientes %}
+<p class="nota">Esta pieza ya se publicó. No tiene más pasos.</p>
+{% elif not usuario.puede('comunicaciones', 'edita') %}
+<p class="nota">Tu nivel en Comunicaciones es de consulta: puedes ver el avance, pero no cambiar el estado.</p>
+{% else %}
+<form method="post" action="{{ url_for('comunicaciones.cambiar_estado', pieza_id=p.id) }}" class="formulario">
+  <label for="comentario">Comentario {% if 'devuelta' in siguientes|map('first') %}(obligatorio si devuelves la pieza){% else %}(opcional){% endif %}</label>
+  <textarea id="comentario" name="comentario" rows="3" placeholder="Qué cambió o qué hay que ajustar"></textarea>
+  <div class="acciones">
+    {% for estado, texto, permitido in siguientes %}
+      {% if permitido %}
+      <button class="boton {{ 'rojo' if estado == 'devuelta' else 'verde' }}" name="estado" value="{{ estado }}">{{ texto }}</button>
+      {% else %}
+      <span class="etiqueta gris">{{ texto }}: requiere nivel «aprueba»</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+</form>
+{% endif %}
+
+<h2>Historial</h2>
+<table class="tabla">
+  <thead><tr><th>Fecha</th><th>Cambio</th><th>Quién</th><th>Comentario</th></tr></thead>
+  <tbody>
+  {% for h in historial %}
+    <tr>
+      <td>{{ h.momento }}</td>
+      <td>{% if h.estado_anterior %}{{ h.estado_anterior|com_estado }} → {% endif %}<span class="etiqueta {{ h.estado_nuevo|com_color }}">{{ h.estado_nuevo|com_estado }}</span></td>
+      <td>{{ h.quien }}</td>
+      <td>{{ h.comentario }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

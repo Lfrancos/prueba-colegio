@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}Piezas · Comunicaciones{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Piezas</h1>
+    <p class="nota">Todas las solicitudes, de la solicitud a la publicación.</p>
+  </div>
+  {% if usuario.puede('comunicaciones', 'edita') %}
+  <div class="acciones"><a class="boton" href="{{ url_for('comunicaciones.nueva_pieza') }}">Nueva solicitud</a></div>
+  {% endif %}
+</div>
+{% set activo = 'piezas' %}{% include "comunicaciones/_menu.html" %}
+
+<div class="filtros">
+  <strong>Estado:</strong>
+  <a href="{{ url_for('comunicaciones.piezas') }}" class="etiqueta {{ '' if not estado else 'gris' }}">Todas</a>
+  {% for clave, (nombre, color) in ESTADOS.items() %}
+  <a href="{{ url_for('comunicaciones.piezas', estado=clave) }}" class="etiqueta {{ color if estado == clave else 'gris' }}">{{ nombre }} ({{ conteo.get(clave, 0) }})</a>
+  {% endfor %}
+</div>
+
+<table class="tabla">
+  <thead><tr><th>#</th><th>Pieza</th><th>Tipo</th><th>Fecha del evento</th><th>Público</th><th>Idiomas</th><th>Solicitó</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for p in piezas %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td><a href="{{ url_for('comunicaciones.pieza', pieza_id=p.id) }}">{{ p.titulo }}</a></td>
+      <td>{{ TIPOS.get(p.tipo, p.tipo) }}</td>
+      <td>{{ p.fecha_evento or "Sin fecha" }}</td>
+      <td>{{ p.publico }}</td>
+      <td>{{ p.idiomas|upper|replace(",", " · ") }}</td>
+      <td>{{ p.solicitante }}</td>
+      <td><span class="etiqueta {{ p.estado|com_color }}">{{ p.estado|com_estado }}</span></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8">No hay piezas en este estado.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

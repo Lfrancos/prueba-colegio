@@ -1,0 +1,7 @@
+<nav class="filtros">
+  <a class="boton {{ '' if activo == 'tablero' else 'secundario' }}" href="{{ url_for('comunicaciones.tablero') }}">Tablero</a>
+  <a class="boton {{ '' if activo == 'piezas' else 'secundario' }}" href="{{ url_for('comunicaciones.piezas') }}">Piezas</a>
+  <a class="boton {{ '' if activo == 'plantillas' else 'secundario' }}" href="{{ url_for('comunicaciones.plantillas') }}">Plantillas</a>
+  <a class="boton {{ '' if activo == 'preguntas' else 'secundario' }}" href="{{ url_for('comunicaciones.preguntas') }}">Preguntas frecuentes</a>
+  <a class="boton {{ '' if activo == 'metricas' else 'secundario' }}" href="{{ url_for('comunicaciones.metricas') }}">Métricas de redes</a>
+</nav>

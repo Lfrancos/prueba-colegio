@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titulo %}Métricas de redes · Comunicaciones{% endblock %}
+{% block contenido %}
+<h1>Métricas de redes</h1>
+<p class="nota">Alcance e interacciones por red y por pieza.</p>
+{% set activo = 'metricas' %}{% include "comunicaciones/_menu.html" %}
+
+<div class="cifras">
+  <div class="cifra"><span class="valor">{{ "{:,}".format(total_alcance).replace(",", ".") }}</span><span class="rotulo">Alcance{{ " en " ~ red if red }}</span></div>
+  <div class="cifra"><span class="valor">{{ "{:,}".format(total_inter).replace(",", ".") }}</span><span class="rotulo">Interacciones</span></div>
+  <div class="cifra"><span class="valor">{{ "%.1f"|format(100 * total_inter / total_alcance if total_alcance else 0) }} %</span><span class="rotulo">Tasa de interacción</span></div>
+  <div class="cifra"><span class="valor">{{ filas|length }}</span><span class="rotulo">Publicaciones medidas</span></div>
+</div>
+
+<h2>Por red</h2>
+<table class="tabla">
+  <thead><tr><th>Red</th><th>Publicaciones</th><th>Alcance</th><th>Interacciones</th></tr></thead>
+  <tbody>
+  {% for r in por_red %}
+    <tr><td>{{ r.red }}</td><td>{{ r.publicaciones }}</td><td>{{ r.alcance }}</td><td>{{ r.interacciones }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Por pieza</h2>
+<table class="tabla">
+  <thead><tr><th>Pieza</th><th>Alcance</th><th>Interacciones</th></tr></thead>
+  <tbody>
+  {% for r in por_pieza %}
+    <tr><td>{{ r.pieza }}</td><td>{{ r.alcance }}</td><td>{{ r.interacciones }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Detalle</h2>
+<div class="filtros">
+  <strong>Red:</strong>
+  <a href="{{ url_for('comunicaciones.metricas') }}" class="etiqueta {{ '' if not red else 'gris' }}">Todas</a>
+  {% for r in redes %}<a href="{{ url_for('comunicaciones.metricas', red=r) }}" class="etiqueta {{ '' if red == r else 'gris' }}">{{ r }}</a>{% endfor %}
+</div>
+<table class="tabla">
+  <thead><tr><th>Fecha</th><th>Red</th><th>Pieza</th><th>Formato</th><th>Idioma</th><th>Alcance</th><th>Interacciones</th></tr></thead>
+  <tbody>
+  {% for f in filas %}
+    <tr><td>{{ f.fecha }}</td><td>{{ f.red }}</td><td>{{ f.pieza }}</td><td>{{ f.formato }}</td><td>{{ f.idioma|upper }}</td><td>{{ f.alcance }}</td><td>{{ f.interacciones }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

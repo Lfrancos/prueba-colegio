@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}{{ t.nombre }} · Plantillas{% endblock %}
+{% block contenido %}
+<p><a href="{{ url_for('comunicaciones.plantillas') }}">← Volver a plantillas</a></p>
+<h1>{{ t.nombre }}</h1>
+<p class="nota">{{ t.id }} · {{ t.tema }} · {{ t.canal }} · para {{ t.audiencia|lower }} · aprueba {{ t.aprobador }} · versión {{ t.version }}</p>
+
+<div class="tarjeta">
+  <h2>Plantilla</h2>
+  <p><strong>Asunto:</strong> {{ t.asunto }}</p>
+  <p>{{ t.cuerpo }}</p>
+</div>
+
+<h2>Vista previa</h2>
+<p class="nota">Escribe los datos de este envío y revisa cómo queda el mensaje antes de copiarlo.</p>
+<form method="get" class="formulario">
+  <input type="hidden" name="previa" value="1">
+  {% for v in variables %}
+  <label for="v-{{ v }}">{{ v|replace("_", " ")|capitalize }}</label>
+  <input id="v-{{ v }}" name="{{ v }}" value="{{ valores[v] }}">
+  {% endfor %}
+  <div class="acciones"><button class="boton" type="submit">Ver vista previa</button></div>
+</form>
+
+{% if previa %}
+{% if previa.faltan %}
+<div class="aviso error">Faltan datos: {{ previa.faltan|join(", ") }}. Aparecen entre corchetes en el mensaje.</div>
+{% else %}
+<div class="aviso exito">El mensaje está completo y listo para copiar.</div>
+{% endif %}
+<div class="tarjeta">
+  <p><strong>Asunto:</strong> {{ previa.asunto }}</p>
+  <p>{{ previa.cuerpo }}</p>
+</div>
+{% endif %}
+{% endblock %}

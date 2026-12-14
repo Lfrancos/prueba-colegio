@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Nueva solicitud · Comunicaciones{% endblock %}
+{% block contenido %}
+<h1>Nueva solicitud de pieza</h1>
+<p class="nota">Cuéntanos qué necesitas comunicar. La pieza entra como «Solicitada» y el equipo de Comunicaciones la toma desde el tablero.</p>
+{% for e in errores %}<div class="aviso error">{{ e }}</div>{% endfor %}
+<form method="post" class="formulario">
+  <label for="titulo">Título</label>
+  <input id="titulo" name="titulo" value="{{ datos.titulo }}" placeholder="Ej.: Invitación a la feria del libro" required>
+
+  <label for="tipo">Tipo de pieza</label>
+  <select id="tipo" name="tipo">
+    {% for clave, nombre in TIPOS.items() %}<option value="{{ clave }}" {{ 'selected' if datos.tipo == clave }}>{{ nombre }}</option>{% endfor %}
+  </select>
+
+  <label for="fecha_evento">Fecha del evento</label>
+  <input id="fecha_evento" name="fecha_evento" type="date" value="{{ datos.fecha_evento }}">
+
+  <label for="publico">Público</label>
+  <input id="publico" name="publico" value="{{ datos.publico }}" placeholder="Ej.: Familias de Primaria" required>
+
+  <label for="idiomas">Idiomas</label>
+  <select id="idiomas" name="idiomas" multiple size="4">
+    {% for clave, nombre in IDIOMAS.items() %}<option value="{{ clave }}" {{ 'selected' if clave in datos.idiomas }}>{{ nombre }}</option>{% endfor %}
+  </select>
+  <p class="nota">Mantén presionada la tecla Ctrl (o Cmd) para elegir varios.</p>
+
+  <label for="canal">Canal</label>
+  <input id="canal" name="canal" list="canales" value="{{ datos.canal }}" required>
+  <datalist id="canales">{% for c in canales %}<option value="{{ c }}">{% endfor %}</datalist>
+
+  <label for="descripcion">Qué debe decir la pieza</label>
+  <textarea id="descripcion" name="descripcion" rows="4" placeholder="Mensaje principal, datos clave, enlaces">{{ datos.descripcion }}</textarea>
+
+  <div class="acciones">
+    <button class="boton verde" type="submit">Registrar solicitud</button>
+    <a class="boton secundario" href="{{ url_for('comunicaciones.piezas') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

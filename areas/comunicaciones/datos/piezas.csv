@@ -1,0 +1,16 @@
+id;titulo;tipo;fecha_evento;publico;idiomas;canal;estado;solicitante;descripcion;creada_en;fecha_publicacion
+1;Día de puertas abiertas;redes;2026-11-28;Familias interesadas;es,en;Instagram y Facebook;publicada;Mariana López;Reel corto con recorrido por el campus y la invitación a inscribirse.;2026-11-10;2026-11-23
+2;Feria de ciencias de Primaria;redes;2026-11-20;Comunidad educativa;es;Instagram;publicada;Pablo Núñez;Carrusel con fotos de los proyectos ganadores.;2026-11-12;2026-11-24
+3;Inicio de admisiones 2027;grafica;2026-12-01;Familias interesadas;es,de,fr,en;Instagram, Facebook y web;publicada;Mariana López;Pieza principal de la campaña de admisiones en los cuatro idiomas.;2026-11-05;2026-12-01
+4;Concierto de Navidad;video;2026-12-12;Todas las familias;es,de,en;YouTube e Instagram;publicada;Pablo Núñez;Resumen en video del concierto con subtítulos.;2026-11-25;2026-12-13
+5;Circular de cierre de año escolar;comunicado;2026-12-15;Todas las familias;es,de,fr,en;Correo y app;aprobada;Rosa Villamil;Fechas de entrega de informes, vacaciones y regreso a clases.;2026-12-02;
+6;Vacante docente de francés;redes;2026-12-18;Candidatos externos;es,fr;LinkedIn;en_revision;Rosa Villamil;Publicación con el perfil del cargo y el enlace para postularse.;2026-12-05;
+7;Entrega de informes de Bachillerato;comunicado;2026-12-16;Familias de Bachillerato;es,en;Correo;en_revision;Rosa Villamil;Citación con franjas horarias por grado.;2026-12-06;
+8;Campaña de reciclaje navideño;grafica;2026-12-17;Estudiantes y familias;es;Carteleras y app;en_produccion;Pablo Núñez;Afiche para carteleras y versión para la app.;2026-12-08;
+9;Saludo de fin de año de Rectoría;video;2026-12-19;Todas las familias;es,de,fr,en;YouTube y correo;en_produccion;Rosa Villamil;Video de dos minutos con subtítulos en los cuatro idiomas.;2026-12-03;
+10;Calendario escolar 2027;grafica;2027-01-12;Todas las familias;es,en;Web y app;solicitada;Rosa Villamil;Calendario anual descargable en PDF.;2026-12-10;
+11;Bienvenida al segundo semestre;comunicado;2027-01-19;Todas las familias;es,de,fr,en;Correo y app;solicitada;Rosa Villamil;Mensaje de bienvenida con fechas clave de enero.;2026-12-11;
+12;Torneo intercolegial de fútbol;redes;2027-01-24;Comunidad educativa;es;Instagram;solicitada;Pablo Núñez;Historias en vivo y publicación con resultados.;2026-12-12;
+13;Semana de la francofonía;grafica;2027-03-16;Comunidad educativa;fr,es;Carteleras e Instagram;solicitada;Pablo Núñez;Identidad gráfica para las actividades de la semana.;2026-12-13;
+14;Salida pedagógica de Quinto;comunicado;2026-12-17;Familias de Quinto;es;Correo;devuelta;Pablo Núñez;Autorización y detalles de la salida al jardín botánico.;2026-12-04;
+15;Testimonios de exalumnos;video;2027-02-10;Familias interesadas;es,en;YouTube e Instagram;en_produccion;Mariana López;Tres entrevistas cortas con exalumnos inventados.;2026-12-01;

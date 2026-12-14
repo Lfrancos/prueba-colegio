@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Plantillas · Comunicaciones{% endblock %}
+{% block contenido %}
+<h1>Plantillas de mensajes a familias</h1>
+<p class="nota">Textos aprobados para los mensajes más frecuentes. Las partes entre <code>{{ "{{" }}…{{ "}}" }}</code> se rellenan en cada envío.</p>
+{% set activo = 'plantillas' %}{% include "comunicaciones/_menu.html" %}
+<table class="tabla">
+  <thead><tr><th>Código</th><th>Plantilla</th><th>Tema</th><th>Canal</th><th>Audiencia</th><th>Aprueba</th><th>Versión</th><th>Variables</th></tr></thead>
+  <tbody>
+  {% for t in plantillas %}
+    <tr>
+      <td>{{ t.id }}</td>
+      <td><a href="{{ url_for('comunicaciones.plantilla', plantilla_id=t.id) }}">{{ t.nombre }}</a></td>
+      <td>{{ t.tema }}</td>
+      <td>{{ t.canal }}</td>
+      <td>{{ t.audiencia }}</td>
+      <td>{{ t.aprobador }}</td>
+      <td>v{{ t.version }}{% if t.ultima_revision %} · {{ t.ultima_revision }}{% endif %}</td>
+      <td>{{ variables_de(t.asunto, t.cuerpo)|length }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

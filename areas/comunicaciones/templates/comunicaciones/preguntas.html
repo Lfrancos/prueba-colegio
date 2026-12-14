@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Preguntas frecuentes · Comunicaciones{% endblock %}
+{% block contenido %}
+<h1>Preguntas frecuentes oficiales</h1>
+<p class="nota">Respuestas certificadas por cada área. Solo las marcadas como publicables pueden salir en la web o en redes.</p>
+{% set activo = 'preguntas' %}{% include "comunicaciones/_menu.html" %}
+{% if vencidas %}
+<div class="aviso error">{{ vencidas }} pregunta{{ 's' if vencidas != 1 }} con la revisión vencida. Pide al área que certifica que confirme la respuesta.</div>
+{% endif %}
+<table class="tabla">
+  <thead><tr><th>Pregunta</th><th>Respuesta oficial</th><th>Certifica</th><th>Publicable</th><th>Próxima revisión</th></tr></thead>
+  <tbody>
+  {% for q in preguntas %}
+    {% set vencida = q.proxima_revision and q.proxima_revision < hoy %}
+    <tr>
+      <td><strong>{{ q.pregunta }}</strong><br><small class="nota">{{ q.id }} · {{ q.tema }}</small></td>
+      <td>{{ q.respuesta }}</td>
+      <td>{{ q.quien_certifica }}</td>
+      <td>{% if q.publicable %}<span class="etiqueta verde">Sí</span>{% else %}<span class="etiqueta gris">No</span>{% endif %}</td>
+      <td>{{ q.proxima_revision or "Sin fecha" }}
+        {% if vencida %}<br><span class="etiqueta rojo">Vencida</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
