@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Proveedores · Compras{% endblock %}
+{% block contenido %}
+<h1>Proveedores</h1>
+<p class="nota">Proveedores inventados para la prueba. Un proveedor bloqueado no puede recibir órdenes nuevas.</p>
+{% include "compras/_menu.html" %}
+<table class="tabla">
+  <thead><tr><th>NIT</th><th>Razón social</th><th>Categoría</th><th>Correo de órdenes</th><th>Órdenes</th><th>Comprado</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for p in filas %}
+    <tr>
+      <td>{{ p.nit }}</td>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.categoria }}</td>
+      <td>{{ p.correo }}</td>
+      <td>{{ p.ordenes }}</td>
+      <td>{{ cop(p.comprado) }}</td>
+      <td><span class="etiqueta {{ color_estado(p.estado) }}">{{ p.estado }}</span>{% if p.nota %}<br><small class="nota">{{ p.nota }}</small>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

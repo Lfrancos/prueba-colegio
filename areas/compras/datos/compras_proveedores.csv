@@ -1,0 +1,9 @@
+nit;nombre;categoria;correo;estado;nota
+900000101;Papelería Ejemplo S.A.S.;Papelería y útiles;ordenes@papeleria-ejemplo.test;Activo;
+900000102;Tecnología de Prueba Ltda.;Tecnología;ventas@tecnologia-prueba.test;Activo;
+900000103;Deportes Ficticios S.A.S.;Deportes;pedidos@deportes-ficticios.test;Activo;
+900000104;Aseo Demo S.A.S.;Aseo y cafetería;ordenes@aseo-demo.test;Activo;
+900000105;Mantenimientos Modelo S.A.S.;Mantenimiento;servicio@mantenimientos-modelo.test;Activo;
+900000106;Muebles Ilustrativos S.A.S.;Mobiliario;comercial@muebles-ilustrativos.test;Activo;
+900000107;Distribuidora Imaginaria S.A.S.;Material didáctico;pedidos@distribuidora-imaginaria.test;Activo;
+900000108;Laboratorios Inventados S.A.S.;Laboratorio;ventas@laboratorios-inventados.test;Bloqueado;Certificado de cámara de comercio vencido (ejemplo)

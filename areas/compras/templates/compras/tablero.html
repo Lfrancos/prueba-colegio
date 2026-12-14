@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}Compras{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Compras</h1>
+    <p class="nota">Del requerimiento a la factura: cada paso con estado, responsable y fecha.</p>
+  </div>
+</div>
+{% include "compras/_menu.html" %}
+
+<div class="cifras">
+  <div class="cifra"><span class="valor">{{ cifras.abiertos }}</span><span class="rotulo">Requerimientos abiertos</span></div>
+  <div class="cifra"><span class="valor">{{ cifras.por_aprobar }}</span><span class="rotulo">Por aprobar</span></div>
+  <div class="cifra"><span class="valor">{{ cifras.ordenes_curso }}</span><span class="rotulo">Órdenes en curso</span></div>
+  <div class="cifra"><span class="valor">{{ cop(cifras.valor_mes) }}</span><span class="rotulo">Órdenes emitidas en {{ nombre_mes }}</span></div>
+</div>
+
+<h2>Requerimientos</h2>
+<div class="filtros">
+  <a href="{{ url_for('compras.tablero') }}" class="etiqueta {{ '' if not estado else 'gris' }}">Todos ({{ total }})</a>
+  {% for e in estados %}
+    <a href="{{ url_for('compras.tablero', estado=e) }}" class="etiqueta {{ color_estado(e) if estado == e else 'gris' }}">{{ e }} ({{ conteo.get(e, 0) }})</a>
+  {% endfor %}
+</div>
+
+{% if filas %}
+<table class="tabla">
+  <thead><tr><th>Número</th><th>Fecha</th><th>Descripción</th><th>Área</th><th>Solicitante</th><th>Monto estimado</th><th>Nivel</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for r in filas %}
+    <tr>
+      <td><a href="{{ url_for('compras.detalle', req_id=r.id) }}">{{ codigo_req(r.id) }}</a></td>
+      <td>{{ r.fecha_solicitud[:10] }}</td>
+      <td>{{ r.descripcion }}<br><small class="nota">{{ r.cantidad }} und. · necesario el {{ r.fecha_necesaria }}</small></td>
+      <td>{{ r.area_solicitante }}<br><small class="nota">{{ r.centro_costo }}</small></td>
+      <td>{{ r.solicitante }}</td>
+      <td>{{ cop(r.monto_estimado) }}</td>
+      <td><span class="etiqueta gris">{{ r.nivel }}</span></td>
+      <td><span class="etiqueta {{ color_estado(r.estado) }}">{{ r.estado }}</span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="tarjeta vacio"><p class="nota">No hay requerimientos {{ ('en estado «' ~ estado ~ '»') if estado }}.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block titulo %}{{ codigo_req(req.id) }} · Compras{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>{{ codigo_req(req.id) }} · {{ req.descripcion }}</h1>
+    <p class="nota">Pedido por {{ req.solicitante }} ({{ req.area_solicitante }}) el {{ fecha_corta(req.fecha_solicitud) }}</p>
+  </div>
+  <span class="etiqueta {{ color_estado(req.estado) }}">{{ req.estado }}</span>
+</div>
+{% include "compras/_menu.html" %}
+
+<div class="cifras">
+  <div class="cifra"><span class="valor">{{ req.cantidad }}</span><span class="rotulo">Cantidad</span></div>
+  <div class="cifra"><span class="valor">{{ cop(req.monto_estimado) }}</span><span class="rotulo">Monto estimado</span></div>
+  <div class="cifra"><span class="valor">{{ req.nivel }}</span><span class="rotulo">Nivel de aprobación</span></div>
+  <div class="cifra"><span class="valor">{{ req.fecha_necesaria }}</span><span class="rotulo">Fecha necesaria · {{ req.centro_costo }}</span></div>
+  <div class="cifra"><span class="valor">{{ total }}</span><span class="rotulo">Tiempo total{{ ' hasta hoy' if req.estado not in ['Facturado', 'Rechazado', 'Anulado'] }}</span></div>
+</div>
+
+{% if req.motivo %}<div class="aviso error"><strong>Motivo:</strong> {{ req.motivo }}</div>{% endif %}
+
+{% if orden %}
+<h2>Orden de compra {{ codigo_oc(orden.id) }}</h2>
+<table class="tabla">
+  <thead><tr><th>Proveedor</th><th>Fecha orden</th><th>Entrega prometida</th><th>Valor unitario</th><th>Total</th><th>Recibido</th><th>Factura</th><th>Cruce</th><th>Estado</th></tr></thead>
+  <tbody><tr>
+    <td>{{ orden.proveedor }}<br><small class="nota">NIT {{ orden.nit_proveedor }}</small></td>
+    <td>{{ orden.fecha_orden }}</td>
+    <td>{{ orden.fecha_prometida }}</td>
+    <td>{{ cop(orden.valor_unitario) }}</td>
+    <td>{{ cop(orden.total) }}</td>
+    <td>{% if orden.cantidad_recibida is not none %}{{ orden.cantidad_recibida }} de {{ orden.cantidad }}<br><small class="nota">{{ orden.fecha_recepcion }}</small>{% else %}—{% endif %}</td>
+    <td>{% if orden.factura %}{{ orden.factura }}<br><small class="nota">{{ cop(orden.valor_factura) }}</small>{% else %}—{% endif %}</td>
+    <td>{% if orden.resultado_cruce %}<span class="etiqueta {{ color_estado(orden.resultado_cruce) }}">{{ orden.resultado_cruce }}</span>{% else %}—{% endif %}</td>
+    <td><span class="etiqueta {{ color_estado(orden.estado) }}">{{ orden.estado }}</span></td>
+  </tr></tbody>
+</table>
+{% endif %}
+
+{# ---------- acciones según estado y permiso ---------- #}
+{% if req.estado == 'Por aprobar' %}
+  {% if puede_aprobar and not propio %}
+  <h2>Aprobación</h2>
+  <div class="tarjetas">
+    <form method="post" action="{{ url_for('compras.aprobar', req_id=req.id) }}" class="formulario">
+      <label for="nota">Comentario (opcional)</label>
+      <input id="nota" name="nota" maxlength="300">
+      <div class="acciones"><button class="boton verde">Aprobar nivel {{ req.nivel }}</button></div>
+    </form>
+    <form method="post" action="{{ url_for('compras.rechazar', req_id=req.id) }}" class="formulario">
+      <label for="motivo-rechazo">Motivo del rechazo</label>
+      <input id="motivo-rechazo" name="motivo" required minlength="5" maxlength="300">
+      <div class="acciones"><button class="boton rojo">Rechazar</button></div>
+    </form>
+  </div>
+  {% elif puede_aprobar and propio %}
+  <p class="aviso">Tú pediste este requerimiento: debe aprobarlo otra persona con permiso de aprobación.</p>
+  {% else %}
+  <p class="aviso">Esperando aprobación de nivel {{ req.nivel }}.</p>
+  {% endif %}
+{% endif %}
+
+{% if req.estado == 'Aprobado' and puede_editar %}
+<h2>Emitir orden de compra</h2>
+<form method="post" action="{{ url_for('compras.emitir_orden', req_id=req.id) }}" class="formulario">
+  <label for="nit_proveedor">Proveedor</label>
+  <select id="nit_proveedor" name="nit_proveedor" required>
+    <option value="">Elige un proveedor activo</option>
+    {% for p in proveedores %}<option value="{{ p.nit }}">{{ p.nombre }} · NIT {{ p.nit }}</option>{% endfor %}
+  </select>
+  <label for="valor_unitario">Valor unitario cotizado (COP)</label>
+  <input id="valor_unitario" name="valor_unitario" inputmode="numeric" required placeholder="Ej.: 48.000">
+  <label for="fecha_prometida">Fecha de entrega prometida</label>
+  <input id="fecha_prometida" name="fecha_prometida" type="date" required min="{{ hoy }}">
+  <p class="nota">Total = valor unitario × {{ req.cantidad }} unidades.</p>
+  <div class="acciones"><button class="boton verde">Emitir orden</button></div>
+</form>
+{% endif %}
+
+{% if req.estado in ['Orden emitida', 'Recibido parcial'] and puede_editar %}
+<h2>Registrar recepción</h2>
+<form method="post" action="{{ url_for('compras.recepcion', req_id=req.id) }}" class="formulario">
+  <label for="cantidad_recibida">Unidades que llegaron hoy</label>
+  <input id="cantidad_recibida" name="cantidad_recibida" type="number" min="1" max="{{ orden.cantidad - (orden.cantidad_recibida or 0) }}" required>
+  <p class="nota">Pendientes: {{ orden.cantidad - (orden.cantidad_recibida or 0) }} de {{ orden.cantidad }}. Si llega parcial, la orden sigue abierta por el saldo.</p>
+  <div class="acciones"><button class="boton verde">Registrar recepción</button></div>
+</form>
+{% endif %}
+
+{% if req.estado in ['Recibido', 'Recibido parcial'] and puede_editar %}
+<h2>Cruce con factura</h2>
+<form method="post" action="{{ url_for('compras.factura', req_id=req.id) }}" class="formulario">
+  <label for="factura">Número de factura</label>
+  <input id="factura" name="factura" required maxlength="40" placeholder="Ej.: FE-12345">
+  <label for="valor_factura">Valor total de la factura (COP)</label>
+  <input id="valor_factura" name="valor_factura" inputmode="numeric" required>
+  <p class="nota">Cruza si el valor coincide con la orden ({{ cop(orden.total) }}) y llegó todo lo pedido.</p>
+  <div class="acciones"><button class="boton verde">Cruzar factura</button></div>
+</form>
+{% endif %}
+
+{% if req.estado in ['Por aprobar', 'Aprobado'] and puede_editar %}
+<h2>Anular</h2>
+<form method="post" action="{{ url_for('compras.anular', req_id=req.id) }}" class="formulario">
+  <label for="motivo-anular">Motivo de la anulación</label>
+  <input id="motivo-anular" name="motivo" required minlength="5" maxlength="300">
+  <p class="nota">Nada se borra: el requerimiento queda anulado con su motivo.</p>
+  <div class="acciones"><button class="boton secundario">Anular requerimiento</button></div>
+</form>
+{% endif %}
+
+<h2>Historial de estados</h2>
+<table class="tabla">
+  <thead><tr><th>Momento</th><th>Estado</th><th>Quién</th><th>Nota</th><th>Tiempo en la etapa</th></tr></thead>
+  <tbody>
+  {% for h in historial %}
+    <tr>
+      <td>{{ fecha_corta(h.ev.momento) }}</td>
+      <td><span class="etiqueta {{ color_estado(h.ev.estado) }}">{{ h.ev.estado }}</span></td>
+      <td>{{ h.ev.quien }}</td>
+      <td>{{ h.ev.nota or '' }}</td>
+      <td>{{ h.tiempo }}{% if h.en_curso %} <small class="nota">(en curso)</small>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Órdenes de compra · Compras{% endblock %}
+{% block contenido %}
+<h1>Órdenes de compra</h1>
+<p class="nota">Las entregas atrasadas frente a la fecha prometida se marcan en rojo.</p>
+{% include "compras/_menu.html" %}
+<table class="tabla">
+  <thead><tr><th>Orden</th><th>Requerimiento</th><th>Proveedor</th><th>Fecha</th><th>Entrega prometida</th><th>Total</th><th>Cruce</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for o in filas %}
+    {% set atrasada = o.estado in ['Enviada', 'Recibida parcial'] and o.fecha_prometida < hoy %}
+    <tr>
+      <td>{{ codigo_oc(o.id) }}</td>
+      <td><a href="{{ url_for('compras.detalle', req_id=o.requerimiento_id) }}">{{ codigo_req(o.requerimiento_id) }}</a><br><small class="nota">{{ o.descripcion }} · {{ o.area_solicitante }}</small></td>
+      <td>{{ o.proveedor }}<br><small class="nota">NIT {{ o.nit_proveedor }}</small></td>
+      <td>{{ o.fecha_orden }}</td>
+      <td>{{ o.fecha_prometida }}{% if atrasada %} <span class="etiqueta rojo">Atrasada</span>{% endif %}</td>
+      <td>{{ cop(o.total) }}</td>
+      <td>{% if o.resultado_cruce %}<span class="etiqueta {{ color_estado(o.resultado_cruce) }}">{{ o.resultado_cruce }}</span>{% else %}—{% endif %}</td>
+      <td><span class="etiqueta {{ color_estado(o.estado) }}">{{ o.estado }}</span></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8" class="nota">Todavía no hay órdenes de compra.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

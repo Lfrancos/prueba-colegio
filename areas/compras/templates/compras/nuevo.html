@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Nuevo requerimiento · Compras{% endblock %}
+{% block contenido %}
+<h1>Nuevo requerimiento</h1>
+<p class="nota">Cuéntanos qué necesitas. El nivel de aprobación se calcula solo según el monto estimado.</p>
+{% include "compras/_menu.html" %}
+
+<form method="post" class="formulario">
+  <label for="descripcion">Qué necesitas</label>
+  <input id="descripcion" name="descripcion" required maxlength="200" value="{{ datos.get('descripcion', '') }}" placeholder="Ej.: Resmas de papel carta x 500">
+
+  <label for="cantidad">Cantidad</label>
+  <input id="cantidad" name="cantidad" type="number" min="1" required value="{{ datos.get('cantidad', '') }}">
+
+  <label for="monto_estimado">Monto estimado total (COP)</label>
+  <input id="monto_estimado" name="monto_estimado" inputmode="numeric" required value="{{ datos.get('monto_estimado', '') }}" placeholder="Ej.: 1.200.000">
+
+  <label for="fecha_necesaria">Fecha en que lo necesitas</label>
+  <input id="fecha_necesaria" name="fecha_necesaria" type="date" required value="{{ datos.get('fecha_necesaria', '') }}">
+
+  <label for="area_solicitante">Área que solicita</label>
+  <select id="area_solicitante" name="area_solicitante" required>
+    <option value="">Elige un área</option>
+    {% for a in areas_sol %}<option {{ 'selected' if datos.get('area_solicitante') == a }}>{{ a }}</option>{% endfor %}
+  </select>
+
+  <label for="centro_costo">Centro de costo</label>
+  <select id="centro_costo" name="centro_costo" required>
+    <option value="">Elige un centro de costo</option>
+    {% for cc, nombre in centros.items() %}<option value="{{ cc }}" {{ 'selected' if datos.get('centro_costo') == cc }}>{{ cc }} · {{ nombre }}</option>{% endfor %}
+  </select>
+
+  <div class="acciones">
+    <button class="boton verde">Enviar a aprobación</button>
+    <a class="boton secundario" href="{{ url_for('compras.tablero') }}">Cancelar</a>
+  </div>
+</form>
+
+<h2>Niveles de aprobación</h2>
+<table class="tabla">
+  <thead><tr><th>Nivel</th><th>Monto estimado</th><th>Quién aprueba</th></tr></thead>
+  <tbody>{% for n, rango, quien in niveles %}<tr><td><span class="etiqueta gris">{{ n }}</span></td><td>{{ rango }}</td><td>{{ quien }}</td></tr>{% endfor %}</tbody>
+</table>
+<p class="nota">Tabla de ejemplo para la prueba. Los montos y aprobadores reales los fija el colegio.</p>
+{% endblock %}
